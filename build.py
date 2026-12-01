@@ -126,6 +126,7 @@ def page(path, title, description, body, ld=(), kind="website", image=None, last
     <p class="foot-line">{esc(cfg['promise'])}</p>
     {socials('foot-social')}
     <nav class="foot-signs" aria-label="All twelve journals">{nav}</nav>
+    <p class="fine">Contact: <a href="mailto:soul@natalnotes.com">soul@natalnotes.com</a></p>
     <p class="fine">{esc(cfg['associates_disclosure'])} Our forecasts describe planetary timing for reflection and planning, not certainties, and are never medical, legal or financial advice. &copy; {TODAY.year} Natal Notes, a 9nth Dimension LLC brand.</p>
   </div>
 </footer>
