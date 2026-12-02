@@ -1,0 +1,647 @@
+{
+ "month": "2030-01",
+ "ayanamsa": "Lahiri",
+ "ayanamsa_deg": 24.2762,
+ "node": "mean",
+ "timezone": "America/New_York",
+ "positions_start": {
+  "Sun": {
+   "sign": "Sagittarius",
+   "deg": 16.53,
+   "dms": "16°32'",
+   "nakshatra": "Purva Ashadha",
+   "pada": 1,
+   "nak_lord": "Venus",
+   "retrograde": false
+  },
+  "Moon": {
+   "sign": "Scorpio",
+   "deg": 7.18,
+   "dms": "7°11'",
+   "nakshatra": "Anuradha",
+   "pada": 2,
+   "nak_lord": "Saturn",
+   "retrograde": false
+  },
+  "Mercury": {
+   "sign": "Sagittarius",
+   "deg": 14.89,
+   "dms": "14°53'",
+   "nakshatra": "Purva Ashadha",
+   "pada": 1,
+   "nak_lord": "Venus",
+   "retrograde": true
+  },
+  "Venus": {
+   "sign": "Sagittarius",
+   "deg": 25.15,
+   "dms": "25°09'",
+   "nakshatra": "Purva Ashadha",
+   "pada": 4,
+   "nak_lord": "Venus",
+   "retrograde": true
+  },
+  "Mars": {
+   "sign": "Capricorn",
+   "deg": 20.58,
+   "dms": "20°35'",
+   "nakshatra": "Shravana",
+   "pada": 4,
+   "nak_lord": "Moon",
+   "retrograde": false
+  },
+  "Jupiter": {
+   "sign": "Libra",
+   "deg": 26.33,
+   "dms": "26°19'",
+   "nakshatra": "Vishakha",
+   "pada": 2,
+   "nak_lord": "Jupiter",
+   "retrograde": false
+  },
+  "Saturn": {
+   "sign": "Aries",
+   "deg": 24.11,
+   "dms": "24°06'",
+   "nakshatra": "Bharani",
+   "pada": 4,
+   "nak_lord": "Venus",
+   "retrograde": true
+  },
+  "Rahu": {
+   "sign": "Sagittarius",
+   "deg": 0.52,
+   "dms": "0°30'",
+   "nakshatra": "Mula",
+   "pada": 1,
+   "nak_lord": "Ketu",
+   "retrograde": false
+  },
+  "Ketu": {
+   "sign": "Gemini",
+   "deg": 0.52,
+   "dms": "0°30'",
+   "nakshatra": "Mrigashira",
+   "pada": 3,
+   "nak_lord": "Mars",
+   "retrograde": false
+  },
+  "Uranus": {
+   "sign": "Taurus",
+   "deg": 21.27,
+   "dms": "21°16'",
+   "nakshatra": "Rohini",
+   "pada": 4,
+   "nak_lord": "Moon",
+   "retrograde": true
+  },
+  "Neptune": {
+   "sign": "Pisces",
+   "deg": 14.1,
+   "dms": "14°05'",
+   "nakshatra": "Uttara Bhadrapada",
+   "pada": 4,
+   "nak_lord": "Saturn",
+   "retrograde": false
+  },
+  "Pluto": {
+   "sign": "Capricorn",
+   "deg": 14.89,
+   "dms": "14°53'",
+   "nakshatra": "Shravana",
+   "pada": 2,
+   "nak_lord": "Moon",
+   "retrograde": false
+  }
+ },
+ "positions_mid": {
+  "Sun": {
+   "sign": "Capricorn",
+   "deg": 2.33,
+   "dms": "2°19'",
+   "nakshatra": "Uttara Ashadha",
+   "pada": 2,
+   "nak_lord": "Sun",
+   "retrograde": false
+  },
+  "Moon": {
+   "sign": "Taurus",
+   "deg": 28.16,
+   "dms": "28°09'",
+   "nakshatra": "Mrigashira",
+   "pada": 2,
+   "nak_lord": "Mars",
+   "retrograde": false
+  },
+  "Mercury": {
+   "sign": "Sagittarius",
+   "deg": 9.03,
+   "dms": "9°01'",
+   "nakshatra": "Mula",
+   "pada": 3,
+   "nak_lord": "Ketu",
+   "retrograde": false
+  },
+  "Venus": {
+   "sign": "Sagittarius",
+   "deg": 16.49,
+   "dms": "16°29'",
+   "nakshatra": "Purva Ashadha",
+   "pada": 1,
+   "nak_lord": "Venus",
+   "retrograde": true
+  },
+  "Mars": {
+   "sign": "Aquarius",
+   "deg": 2.78,
+   "dms": "2°47'",
+   "nakshatra": "Dhanishta",
+   "pada": 3,
+   "nak_lord": "Mars",
+   "retrograde": false
+  },
+  "Jupiter": {
+   "sign": "Libra",
+   "deg": 28.85,
+   "dms": "28°51'",
+   "nakshatra": "Vishakha",
+   "pada": 3,
+   "nak_lord": "Jupiter",
+   "retrograde": false
+  },
+  "Saturn": {
+   "sign": "Aries",
+   "deg": 23.81,
+   "dms": "23°48'",
+   "nakshatra": "Bharani",
+   "pada": 4,
+   "nak_lord": "Venus",
+   "retrograde": true
+  },
+  "Rahu": {
+   "sign": "Scorpio",
+   "deg": 29.7,
+   "dms": "29°41'",
+   "nakshatra": "Jyeshtha",
+   "pada": 4,
+   "nak_lord": "Mercury",
+   "retrograde": false
+  },
+  "Ketu": {
+   "sign": "Taurus",
+   "deg": 29.7,
+   "dms": "29°41'",
+   "nakshatra": "Mrigashira",
+   "pada": 2,
+   "nak_lord": "Mars",
+   "retrograde": false
+  },
+  "Uranus": {
+   "sign": "Taurus",
+   "deg": 20.75,
+   "dms": "20°45'",
+   "nakshatra": "Rohini",
+   "pada": 4,
+   "nak_lord": "Moon",
+   "retrograde": true
+  },
+  "Neptune": {
+   "sign": "Pisces",
+   "deg": 14.28,
+   "dms": "14°16'",
+   "nakshatra": "Uttara Bhadrapada",
+   "pada": 4,
+   "nak_lord": "Saturn",
+   "retrograde": false
+  },
+  "Pluto": {
+   "sign": "Capricorn",
+   "deg": 15.34,
+   "dms": "15°20'",
+   "nakshatra": "Shravana",
+   "pada": 2,
+   "nak_lord": "Moon",
+   "retrograde": false
+  }
+ },
+ "positions_end": {
+  "Sun": {
+   "sign": "Capricorn",
+   "deg": 18.09,
+   "dms": "18°05'",
+   "nakshatra": "Shravana",
+   "pada": 3,
+   "nak_lord": "Moon",
+   "retrograde": false
+  },
+  "Moon": {
+   "sign": "Sagittarius",
+   "deg": 29.43,
+   "dms": "29°25'",
+   "nakshatra": "Uttara Ashadha",
+   "pada": 1,
+   "nak_lord": "Sun",
+   "retrograde": false
+  },
+  "Mercury": {
+   "sign": "Sagittarius",
+   "deg": 25.44,
+   "dms": "25°26'",
+   "nakshatra": "Purva Ashadha",
+   "pada": 4,
+   "nak_lord": "Venus",
+   "retrograde": false
+  },
+  "Venus": {
+   "sign": "Sagittarius",
+   "deg": 14.9,
+   "dms": "14°54'",
+   "nakshatra": "Purva Ashadha",
+   "pada": 1,
+   "nak_lord": "Venus",
+   "retrograde": false
+  },
+  "Mars": {
+   "sign": "Aquarius",
+   "deg": 14.97,
+   "dms": "14°58'",
+   "nakshatra": "Shatabhisha",
+   "pada": 3,
+   "nak_lord": "Rahu",
+   "retrograde": false
+  },
+  "Jupiter": {
+   "sign": "Scorpio",
+   "deg": 0.91,
+   "dms": "0°54'",
+   "nakshatra": "Vishakha",
+   "pada": 4,
+   "nak_lord": "Jupiter",
+   "retrograde": false
+  },
+  "Saturn": {
+   "sign": "Aries",
+   "deg": 23.97,
+   "dms": "23°58'",
+   "nakshatra": "Bharani",
+   "pada": 4,
+   "nak_lord": "Venus",
+   "retrograde": false
+  },
+  "Rahu": {
+   "sign": "Scorpio",
+   "deg": 28.87,
+   "dms": "28°52'",
+   "nakshatra": "Jyeshtha",
+   "pada": 4,
+   "nak_lord": "Mercury",
+   "retrograde": false
+  },
+  "Ketu": {
+   "sign": "Taurus",
+   "deg": 28.87,
+   "dms": "28°52'",
+   "nakshatra": "Mrigashira",
+   "pada": 2,
+   "nak_lord": "Mars",
+   "retrograde": false
+  },
+  "Uranus": {
+   "sign": "Taurus",
+   "deg": 20.4,
+   "dms": "20°23'",
+   "nakshatra": "Rohini",
+   "pada": 4,
+   "nak_lord": "Moon",
+   "retrograde": true
+  },
+  "Neptune": {
+   "sign": "Pisces",
+   "deg": 14.59,
+   "dms": "14°35'",
+   "nakshatra": "Uttara Bhadrapada",
+   "pada": 4,
+   "nak_lord": "Saturn",
+   "retrograde": false
+  },
+  "Pluto": {
+   "sign": "Capricorn",
+   "deg": 15.82,
+   "dms": "15°49'",
+   "nakshatra": "Shravana",
+   "pada": 2,
+   "nak_lord": "Moon",
+   "retrograde": false
+  }
+ },
+ "houses_start": {
+  "Aries": {
+   "Sun": 9,
+   "Mercury": 9,
+   "Venus": 9,
+   "Mars": 10,
+   "Jupiter": 7,
+   "Saturn": 1,
+   "Rahu": 9,
+   "Ketu": 3
+  },
+  "Taurus": {
+   "Sun": 8,
+   "Mercury": 8,
+   "Venus": 8,
+   "Mars": 9,
+   "Jupiter": 6,
+   "Saturn": 12,
+   "Rahu": 8,
+   "Ketu": 2
+  },
+  "Gemini": {
+   "Sun": 7,
+   "Mercury": 7,
+   "Venus": 7,
+   "Mars": 8,
+   "Jupiter": 5,
+   "Saturn": 11,
+   "Rahu": 7,
+   "Ketu": 1
+  },
+  "Cancer": {
+   "Sun": 6,
+   "Mercury": 6,
+   "Venus": 6,
+   "Mars": 7,
+   "Jupiter": 4,
+   "Saturn": 10,
+   "Rahu": 6,
+   "Ketu": 12
+  },
+  "Leo": {
+   "Sun": 5,
+   "Mercury": 5,
+   "Venus": 5,
+   "Mars": 6,
+   "Jupiter": 3,
+   "Saturn": 9,
+   "Rahu": 5,
+   "Ketu": 11
+  },
+  "Virgo": {
+   "Sun": 4,
+   "Mercury": 4,
+   "Venus": 4,
+   "Mars": 5,
+   "Jupiter": 2,
+   "Saturn": 8,
+   "Rahu": 4,
+   "Ketu": 10
+  },
+  "Libra": {
+   "Sun": 3,
+   "Mercury": 3,
+   "Venus": 3,
+   "Mars": 4,
+   "Jupiter": 1,
+   "Saturn": 7,
+   "Rahu": 3,
+   "Ketu": 9
+  },
+  "Scorpio": {
+   "Sun": 2,
+   "Mercury": 2,
+   "Venus": 2,
+   "Mars": 3,
+   "Jupiter": 12,
+   "Saturn": 6,
+   "Rahu": 2,
+   "Ketu": 8
+  },
+  "Sagittarius": {
+   "Sun": 1,
+   "Mercury": 1,
+   "Venus": 1,
+   "Mars": 2,
+   "Jupiter": 11,
+   "Saturn": 5,
+   "Rahu": 1,
+   "Ketu": 7
+  },
+  "Capricorn": {
+   "Sun": 12,
+   "Mercury": 12,
+   "Venus": 12,
+   "Mars": 1,
+   "Jupiter": 10,
+   "Saturn": 4,
+   "Rahu": 12,
+   "Ketu": 6
+  },
+  "Aquarius": {
+   "Sun": 11,
+   "Mercury": 11,
+   "Venus": 11,
+   "Mars": 12,
+   "Jupiter": 9,
+   "Saturn": 3,
+   "Rahu": 11,
+   "Ketu": 5
+  },
+  "Pisces": {
+   "Sun": 10,
+   "Mercury": 10,
+   "Venus": 10,
+   "Mars": 11,
+   "Jupiter": 8,
+   "Saturn": 2,
+   "Rahu": 10,
+   "Ketu": 4
+  }
+ },
+ "aspects_start": {
+  "Sun": [
+   "Gemini"
+  ],
+  "Mercury": [
+   "Gemini"
+  ],
+  "Venus": [
+   "Gemini"
+  ],
+  "Mars": [
+   "Aries",
+   "Cancer",
+   "Leo"
+  ],
+  "Jupiter": [
+   "Aquarius",
+   "Aries",
+   "Gemini"
+  ],
+  "Saturn": [
+   "Gemini",
+   "Libra",
+   "Capricorn"
+  ]
+ },
+ "events": [
+  {
+   "type": "new_moon",
+   "sign": "Sagittarius",
+   "deg": 19.5,
+   "dms": "19°30'",
+   "nakshatra": "Purva Ashadha",
+   "pada": 2,
+   "nak_lord": "Venus",
+   "jd": 2462505.61774,
+   "date": "2030-01-03",
+   "time": "21:49",
+   "label": "January 3"
+  },
+  {
+   "type": "conjunction",
+   "bodies": [
+    "Sun",
+    "Venus"
+   ],
+   "sign": "Sagittarius",
+   "deg": 21.98,
+   "dms": "21°59'",
+   "nakshatra": "Purva Ashadha",
+   "pada": 3,
+   "nak_lord": "Venus",
+   "jd": 2462508.05387,
+   "date": "2030-01-06",
+   "time": "08:17",
+   "label": "January 6"
+  },
+  {
+   "type": "ingress",
+   "body": "Rahu",
+   "sign": "Scorpio",
+   "from": "Sagittarius",
+   "retrograde": true,
+   "jd": 2462512.45656,
+   "date": "2030-01-10",
+   "time": "17:57",
+   "label": "January 10"
+  },
+  {
+   "type": "ingress",
+   "body": "Ketu",
+   "sign": "Taurus",
+   "from": "Gemini",
+   "retrograde": true,
+   "jd": 2462512.45656,
+   "date": "2030-01-10",
+   "time": "17:57",
+   "label": "January 10"
+  },
+  {
+   "type": "station",
+   "body": "Mercury",
+   "direction": "direct",
+   "sign": "Sagittarius",
+   "deg": 7.16,
+   "dms": "7°09'",
+   "nakshatra": "Mula",
+   "pada": 3,
+   "nak_lord": "Ketu",
+   "jd": 2462512.74015,
+   "date": "2030-01-11",
+   "time": "00:45",
+   "label": "January 11"
+  },
+  {
+   "type": "ingress",
+   "body": "Mars",
+   "sign": "Aquarius",
+   "from": "Capricorn",
+   "retrograde": false,
+   "jd": 2462514.6723,
+   "date": "2030-01-12",
+   "time": "23:08",
+   "label": "January 12"
+  },
+  {
+   "type": "ingress",
+   "body": "Sun",
+   "sign": "Capricorn",
+   "from": "Sagittarius",
+   "retrograde": false,
+   "jd": 2462515.92042,
+   "date": "2030-01-14",
+   "time": "05:05",
+   "label": "January 14"
+  },
+  {
+   "type": "station",
+   "body": "Saturn",
+   "direction": "direct",
+   "sign": "Aries",
+   "deg": 23.81,
+   "dms": "23°48'",
+   "nakshatra": "Bharani",
+   "pada": 4,
+   "nak_lord": "Venus",
+   "jd": 2462520.6946,
+   "date": "2030-01-18",
+   "time": "23:40",
+   "label": "January 18"
+  },
+  {
+   "type": "full_moon",
+   "sign": "Cancer",
+   "deg": 5.34,
+   "dms": "5°20'",
+   "nakshatra": "Pushya",
+   "pada": 1,
+   "nak_lord": "Saturn",
+   "jd": 2462521.16277,
+   "date": "2030-01-19",
+   "time": "10:54",
+   "label": "January 19"
+  },
+  {
+   "type": "conjunction",
+   "bodies": [
+    "Mercury",
+    "Venus"
+   ],
+   "sign": "Sagittarius",
+   "deg": 14.63,
+   "dms": "14°37'",
+   "nakshatra": "Purva Ashadha",
+   "pada": 1,
+   "nak_lord": "Venus",
+   "jd": 2462524.70613,
+   "date": "2030-01-22",
+   "time": "23:56",
+   "label": "January 22"
+  },
+  {
+   "type": "ingress",
+   "body": "Jupiter",
+   "sign": "Scorpio",
+   "from": "Libra",
+   "retrograde": false,
+   "jd": 2462526.35034,
+   "date": "2030-01-24",
+   "time": "15:24",
+   "label": "January 24"
+  },
+  {
+   "type": "station",
+   "body": "Venus",
+   "direction": "direct",
+   "sign": "Sagittarius",
+   "deg": 14.35,
+   "dms": "14°20'",
+   "nakshatra": "Purva Ashadha",
+   "pada": 1,
+   "nak_lord": "Venus",
+   "jd": 2462528.39907,
+   "date": "2030-01-26",
+   "time": "16:34",
+   "label": "January 26"
+  }
+ ]
+}
