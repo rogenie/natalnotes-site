@@ -676,11 +676,11 @@ def build_files():
 
 def build():
     errs = [e for p in POSTS for e in P.check_post(p, SKY)]
-    # Every buy link must carry the Associates tag: a link.amazon short link (tag added on redirect)
-    # or an amazon.com link with tag=rogeniecord0c-20. Article links must match journals.yml exactly.
-    TAG = "tag=rogeniecord0c-20"
+    # Every buy link must be an amazon.com product link with the Natal Notes tracking ID
+    # (tag=natalnotes-20). Article links must match journals.yml exactly.
+    TAG = "tag=natalnotes-20"
     for j in J:
-        if not (j["buy"].startswith("https://link.amazon/") or TAG in j["buy"]):
+        if TAG not in j["buy"]:
             errs.append(f"journals.yml: {j['sign']} buy link has no affiliate tag: {j['buy']}")
     allowed = {j["buy"] for j in J}
     import re as _re
