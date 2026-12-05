@@ -672,6 +672,8 @@ def build_files():
     for f in ("style.css", "finder.js"):
         shutil.copy(STATIC / f, OUT / f)
     shutil.copytree(STATIC / "covers", OUT / "covers")
+    if (STATIC / "pins").exists():  # Pinterest pin graphics: keep them live across rebuilds
+        shutil.copytree(STATIC / "pins", OUT / "pins")
 
 
 def build():
