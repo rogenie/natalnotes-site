@@ -7,11 +7,14 @@ Static site for mynatalnotes.com, served by GitHub Pages from `docs/` on `main`.
 - `content/journals.yml` the 12 journals (Amazon links). `content/site.yml` settings.
 - `content/posts/<publish-date>-<slug>.md` horoscopes, monthly overviews, guides (front matter in `posts.py`).
 - `content/calendar.yml` the publishing queue. `content/keywords.md` what people search.
+- `static/pins/` Pinterest pin graphics (copied to `docs/pins/` by the build, so they survive rebuilds). Never save pins straight into `docs/`.
 - `sky.py` the ephemeris engine. `python3 sky.py 2027-01` writes `content/sky/2027-01.json`
   and prints every date, degree and nakshatra for the month. Sidereal, Lahiri ayanamsa, mean node, US Eastern time.
 
 ## Brand
 - Reader: women 22-40 who know their sun, moon and rising and want depth, not fluff.
+- Copy method: Eugene Schwartz, adapted in `COPY-STYLE.md` (one desire, awareness level, a real computed mechanism,
+  specifics instead of adjectives). Read it before writing; the accuracy rules below still win.
 - Voice: a sharp, warm friend who knows the sky. Direct, specific, never vague, never doom.
 - Sidereal (Vedic) only. Forecasts are written for the **Moon sign (rashi) first**, the way Vedic astrology reads
   transits (gochara is counted from the natal Moon; Sade Sati too), and for the rising sign second. Byline: the Natal Notes team.
