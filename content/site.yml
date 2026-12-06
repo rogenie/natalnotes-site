@@ -5,6 +5,9 @@ tagline: I don't chase, I attract
 promise: Your sign explains you. Your journal changes you.
 description: "Natal Notes Daily Journals: twelve hardcover journals, one for every zodiac sign, with an affirmation on every page. Find your real sidereal sign and the journal made for it."
 associates_disclosure: "As an Amazon Associate, Natal Notes earns from qualifying purchases."
+# IndexNow key (Bing, Copilot, ChatGPT search, Yandex). The build serves /<key>.txt and the
+# "IndexNow ping" GitHub Action submits pages changed in the last 3 days after every push to main.
+indexnow_key: "2a3289dc47214ff1ae2cc37211a8ba74"
 # GoatCounter site code (leave blank to skip visit tracking).
 goatcounter: "mynatalnotes"
 # From the natalnotes brand in Metricool. Confirm the TikTok handle.

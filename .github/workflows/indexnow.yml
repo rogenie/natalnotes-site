@@ -1,0 +1,37 @@
+# Tells Bing / Copilot / ChatGPT search (and other IndexNow engines) about new or updated pages
+# right after they go live, instead of waiting for a crawl. Runs after every push to main that changes the sitemap.
+name: IndexNow ping
+on:
+  push:
+    branches: [main]
+    paths: ["docs/sitemap.xml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages to publish
+        run: sleep 90
+      - name: Submit pages changed in the last 3 days
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, re, urllib.request
+          key = re.search(r'indexnow_key:\s*"([0-9a-f]+)"', open("content/site.yml").read()).group(1)
+          sm = open("docs/sitemap.xml").read()
+          cutoff = (dt.date.today() - dt.timedelta(days=3)).isoformat()
+          urls = [u for u, d in re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", sm) if d >= cutoff]
+          urls = urls or ["https://mynatalnotes.com/"]
+          body = json.dumps({"host": "mynatalnotes.com", "key": key,
+                             "keyLocation": f"https://mynatalnotes.com/{key}.txt", "urlList": urls[:10000]}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              r = urllib.request.urlopen(req, timeout=30)
+              print("IndexNow", r.status, len(urls), "urls")
+          except urllib.error.HTTPError as e:
+              print("IndexNow HTTP", e.code, e.read()[:300])
+              if e.code not in (200, 202): raise SystemExit(1)
+          PY
