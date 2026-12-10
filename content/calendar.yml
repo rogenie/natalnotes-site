@@ -20,7 +20,7 @@
 - {date: 2026-12-02, kind: guide, slug: saturn-transit-2027-aries, status: published, keyword: "saturn transit 2027 vedic astrology"}
 - {date: 2026-12-04, kind: overview, month: 2027-01, status: published, keyword: "vedic astrology january 2027"}
 - {date: 2026-12-06, kind: forecast, month: 2027-01, sign: scorpio, status: published}
-- {date: 2026-12-08, kind: forecast, month: 2027-01, sign: leo, status: planned}
+- {date: 2026-12-08, kind: forecast, month: 2027-01, sign: leo, status: published, note: "published 2026-12-10"}
 - {date: 2026-12-10, kind: forecast, month: 2027-01, sign: cancer, status: planned}
 - {date: 2026-12-12, kind: forecast, month: 2027-01, sign: pisces, status: planned}
 - {date: 2026-12-14, kind: forecast, month: 2027-01, sign: virgo, status: planned}
