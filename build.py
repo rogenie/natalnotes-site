@@ -669,6 +669,8 @@ def build_files():
     (OUT / "moon.svg").write_text(MOON.replace(' class="moon"', ' xmlns="http://www.w3.org/2000/svg"'))
     (OUT / ".nojekyll").write_text("")
     (OUT / "CNAME").write_text(cfg["custom_domain"] + "\n")
+    if cfg.get("indexnow_key"):  # IndexNow key file: lets Bing/Copilot/ChatGPT search (and Yandex) index new pages fast
+        (OUT / f"{cfg['indexnow_key']}.txt").write_text(cfg["indexnow_key"] + "\n")
     for f in ("style.css", "finder.js"):
         shutil.copy(STATIC / f, OUT / f)
     shutil.copytree(STATIC / "covers", OUT / "covers")
