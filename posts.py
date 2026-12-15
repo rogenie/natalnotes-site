@@ -264,6 +264,86 @@ def window_label(s, e):
     return f"{left} to {MONTHS[e.month - 1]} {e.day}, {e.year}"
 
 
+# "What it could mean for you" column: a plain-language reading of each key date, from the event and the
+# house it falls in. Timing and themes only ("watch for", "a good day to"), never promised events.
+LIFE = {1: ("your energy, mood and how you come across", "the people you see every day"),
+        2: ("money, savings and the things you say", "family"),
+        3: ("messages, writing, short trips and your own courage", "siblings, neighbours or coworkers"),
+        4: ("home, family life and your peace of mind", "family or the people you live with"),
+        5: ("romance, fun, creative projects and children", "someone you're dating, a crush or your kids"),
+        6: ("your work routine, daily habits and to-do list", "coworkers or clients"),
+        7: ("your relationship and one-on-one partnerships", "a partner or close collaborator"),
+        8: ("shared money, debts, deep feelings and big changes", "a partner or anyone you share money with"),
+        9: ("learning, travel, beliefs and big-picture plans", "a teacher, mentor or someone far away"),
+        10: ("your career, reputation and public image", "a boss or someone with influence"),
+        11: ("income, friendships, networks and long-term goals", "friends or a group you belong to"),
+        12: ("rest, sleep, spending and quiet time alone", "people at a distance, or just yourself")}
+SHORT = {1: "your own needs", 2: "money", 3: "your daily messages and errands", 4: "home and family",
+         5: "romance and fun", 6: "work and routines", 7: "your relationship", 8: "shared money and deep feelings",
+         9: "big plans and beliefs", 10: "your career", 11: "friends and long-term goals", 12: "rest and time alone"}
+INGRESS = {
+    "Sun": "For the next month the spotlight is on {a}. A good time to take the lead and be seen.",
+    "Mercury": "Calls, messages and paperwork turn to {a}. A good few weeks to talk things through with {w}.",
+    "Venus": "Things feel easier and sweeter around {a}. Watch for kind moments with {w}.",
+    "Mars": "Energy rises around {a}. Great for getting things done; watch for short tempers with {w}.",
+    "Jupiter": "A growth chapter opens for {a}. Help, good advice or an opening may come through {w}.",
+    "Saturn": "A slow, serious chapter begins for {a}. Steady effort pays off more than shortcuts.",
+    "Rahu": "A new hunger builds around {a}. Exciting, but check the facts before you leap.",
+    "Ketu": "You may lose interest in old patterns around {a}. Let go of what no longer fits."}
+RETRO = {
+    "Mercury": "Expect mix-ups or delays around {a}. Double-check messages, plans and bookings.",
+    "Venus": "Old feelings and old connections may resurface around {a}. Go slow on new commitments.",
+    "Mars": "Energy dips around {a}. Finish what you started rather than starting fights or new projects.",
+    "Jupiter": "Growth around {a} slows down. A good time to review and rethink rather than push.",
+    "Saturn": "Old duties around {a} come back for review. Fix the foundations."}
+DIRECT = {
+    "Mercury": "Mix-ups around {a} start to clear. Plans you paused can move again.",
+    "Venus": "Love and money matters around {a} start to feel clearer again.",
+    "Mars": "Energy returns around {a}. Things that stalled can start moving.",
+    "Jupiter": "Growth around {a} picks up again. Plans you've been reworking can move forward.",
+    "Saturn": "Pressure around {a} eases a little, and slow work starts to show results."}
+OUTER = "A slow background shift around {a}. You may not notice much day to day."
+CONJ = [
+    ("Rahu", "Exciting, mixed-up energy around {a}. Watch for offers that sound too good, and check the details."),
+    ("Ketu", "A letting-go moment around {a}. Something may feel finished or less important."),
+    ("Saturn", "A reality check around {a}. Watch for delays or extra responsibility; slow and steady works."),
+    ("Jupiter", "A lucky, generous day for {a}. Good news, good advice or an opening may show up."),
+    (("Venus", "Mars"), "Chemistry and passion around {a}. Good for romance and creative drive; go easy on jealousy."),
+    (("Sun", "Mercury"), "Clear thinking about {a}. A good day to make a plan or have an important talk."),
+    (("Mercury", "Venus"), "Sweet words around {a}. Good for a kind message, a creative idea or smoothing things over."),
+    (("Mercury", "Mars"), "Sharp words around {a}. Good for quick decisions, but think before you hit send."),
+    (("Sun", "Venus"), "Warmth and charm around {a}. A good day to be seen and appreciated."),
+    (("Sun", "Mars"), "High energy around {a}. Good for bold moves; watch for clashes with {w}.")]
+
+
+def meaning(e, sign):
+    h = house_of(e["sign"], sign)
+    a, w = LIFE[h]
+    t = e["type"]
+    if t == "new_moon":
+        txt = "A fresh start for {a}. A good day to set one intention and take a small first step."
+    elif t == "full_moon":
+        txt = "Feelings peak around {a}. Something you started may come to a head; good for finishing, not forcing."
+    elif t in ("solar_eclipse", "lunar_eclipse"):
+        txt = "A turning point around {a}. Watch for sudden news or a change of plan; stay flexible."
+    elif t == "ingress":
+        txt = INGRESS.get(e["body"], OUTER)
+    elif t == "station":
+        table = RETRO if e["direction"] == "retrograde" else DIRECT
+        txt = table.get(e["body"], OUTER)
+    elif t == "conjunction":
+        b = set(e["bodies"])
+        txt = next((x for k, x in CONJ if (k in b if isinstance(k, str) else set(k) <= b)),
+                   "Two planets meet around {a}. A day to notice what's changing.")
+    elif t == "opposition":
+        h2 = (h + 5) % 12 + 1
+        return (f"A tug-of-war, with {SHORT[h]} on one side and {SHORT[h2]} on the other. "
+                "Watch for tension; try to balance both rather than pick a side.")
+    else:
+        txt = OUTER
+    return txt.format(a=a, w=w)
+
+
 def key_dates(events, sign, esc):
     rows = []
     for e in events:
@@ -272,9 +352,11 @@ def key_dates(events, sign, esc):
         if e["type"] == "opposition":
             h2 = (h + 5) % 12 + 1
             where = f"{ordinal(h)} and {ordinal(h2)} houses"
-        rows.append(f"<tr><td>{fmt_date(e)}</td><td>{esc(describe(e))}</td><td>{esc(where)}</td></tr>")
+        rows.append(f"<tr><td>{fmt_date(e)}</td><td>{esc(describe(e))}</td><td>{esc(where)}</td>"
+                    f"<td class=\"focus\">{esc(meaning(e, sign))}</td></tr>")
     return ('<div class="table-wrap"><table class="sky"><thead><tr><th scope="col">Date (ET)</th>'
-            f'<th scope="col">What happens</th><th scope="col">For a {esc(sign)} Moon</th></tr></thead><tbody>'
+            f'<th scope="col">What happens</th><th scope="col">For a {esc(sign)} Moon</th>'
+            '<th scope="col">What it could mean for you</th></tr></thead><tbody>'
             + "".join(rows) + "</tbody></table></div>")
 
 
