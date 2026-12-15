@@ -3,6 +3,7 @@ kind: guide
 slug: jupiter-transit-2027
 title: "Jupiter Transit 2027 in Vedic Astrology: Dates, Retrograde and Results by Moon Sign"
 date: 2026-11-28
+updated: 2026-12-15
 journal: leo
 summary:
   - "Jupiter starts 2027 retrograde in sidereal Leo, backs into Cancer on January 24, 2027, and returns to Leo on June 25, 2027."
@@ -64,7 +65,7 @@ From Leo, Jupiter aspects Sagittarius, Aquarius and Aries. For Aries Moons that'
 
 {{subscribe}}
 
-## What does the Jupiter transit 2027 mean for my Moon sign?
+## Which houses does Jupiter visit for my Moon sign in 2027?
 
 Here's where Jupiter falls for each Moon sign in each chapter. Classical gochara says Jupiter gives its best results in the 2nd, 5th, 7th, 9th and 11th houses from the Moon; those are marked with a star.
 
@@ -83,14 +84,68 @@ Here's where Jupiter falls for each Moon sign in each chapter. Classical gochara
 | Aquarius | 6th: work, routines, health habits | 7th ★ partners and close one-on-ones | 8th |
 | Pisces | 5th ★ creativity, romance, children, study | 6th: work, routines, conflict | 7th ★ |
 
-A few readings stand out:
-
-- **Gemini, Virgo, Scorpio, Capricorn and Pisces Moons** get the strongest first half. Scorpio and Pisces also receive Jupiter's aspect from Cancer, which doubles the support.
-- **Aries, Cancer, Libra, Sagittarius and Aquarius Moons** get the strongest second half. For Cancer, Jupiter moving from your 1st house into your 2nd shifts the focus from who you are to what you earn and say.
-- **Leo Moons** spend the spring with Jupiter in the 12th, a good time for rest, travel abroad or spiritual practice, then host Jupiter in their own sign from June 25, 2027. Jupiter in the 1st is a mixed placement in classical rules, but it often feels like being seen again.
-- **Taurus Moons** have the quietest year, with Jupiter in the 3rd and 4th, until Jupiter reaches your 5th house in late November.
-
 A "non-star" house isn't a bad year. It means Jupiter asks for effort in that area rather than handing out results. And if a hard house lines up with something heavy in your life, like a health worry, a loss or a relationship in crisis, please lean on a doctor, counsellor or someone you trust. Astrology describes timing; it can't do the carrying.
+
+## How does Jupiter 2027 play out for each Moon sign?
+
+Read your Moon sign first, then your rising sign: the Moon shows how Jupiter feels, the rising sign where it shows up.
+
+### Aries Moon
+Spring puts Jupiter in your 4th house: a strong window to settle the home, heal things with family and rest more. From June 25, 2027 Jupiter moves into your 5th and aspects your Moon sign from Leo just as Saturn arrives there, which many astrologers read as a mentor's hand on a heavy year. Your [Aries hub](/sidereal-horoscope/aries/) has each month.
+
+### Taurus Moon
+Jupiter in your 3rd house favours courses, writing, short trips and the courage to send the email. The Leo chapter in your 4th turns the focus to property, parents and making home feel like yours. Your best Jupiter months start when it reaches your 5th house in Virgo at the end of the year. [Taurus hub](/sidereal-horoscope/taurus/).
+
+### Gemini Moon
+The first half is one of your best money seasons in years: exalted Jupiter in your 2nd house favours savings, earning through what you say and family support. The Leo chapter in your 3rd asks for effort, practice and follow-through. [Gemini hub](/sidereal-horoscope/gemini/).
+
+### Cancer Moon
+Exalted Jupiter sits on your own Moon sign from late January, with Ketu, so the spring is about who you're becoming: protection, wisdom and a gentler relationship with your body. From late June it moves to your 2nd house, a strong window for income and family. [Cancer hub](/sidereal-horoscope/cancer/).
+
+### Leo Moon
+Spring in your 12th favours rest, retreat, travel abroad and spiritual study, and suits finishing more than starting. From June 25, 2027 Jupiter returns to your own sign: visibility, new beginnings and being taken seriously. Your 2nd house gets Jupiter at the end of the year. [Leo hub](/sidereal-horoscope/leo/).
+
+### Virgo Moon
+Your strongest stretch comes first: Jupiter in your 11th house of gains, friends and goals until late June, aspecting Saturn in your 7th. The Leo chapter in your 12th is quieter and favours rest and inner work, before Jupiter reaches your own sign in November. [Virgo hub](/sidereal-horoscope/virgo/).
+
+### Libra Moon
+Spring puts exalted Jupiter in your 10th house of career, which asks for steady, ethical work more than shortcuts. From late June Jupiter moves to your 11th, the year's best stretch for income, contacts and long-held goals. [Libra hub](/sidereal-horoscope/libra/).
+
+### Scorpio Moon
+Two good chapters. Jupiter in your 9th house of luck, teachers and travel also aspects your Moon from Cancer, a supportive spring. The Leo months put it in your 10th, favouring a public role you've earned, and Virgo brings it to your 11th. [Scorpio hub](/sidereal-horoscope/scorpio/).
+
+### Sagittarius Moon
+Jupiter rules your sign. In Cancer it sits in your 8th: research, therapy, shared money and quiet change. From late June it moves to your 9th house and aspects your Moon from Leo, one of your most open, lucky-feeling seasons in years. [Sagittarius hub](/sidereal-horoscope/sagittarius/).
+
+### Capricorn Moon
+Spring is your partnership season: exalted Jupiter in your 7th aspects your Moon sign and Rahu there, favouring wise partners, contracts and counsel. The Leo chapter in your 8th suits joint finances and deep work, and Virgo moves Jupiter to your 9th. [Capricorn hub](/sidereal-horoscope/capricorn/).
+
+### Aquarius Moon
+Jupiter in your 6th favours routines, health habits and solving problems at work. From late June it moves to your 7th and aspects your Moon from Leo: a strong window for partnerships, clients and commitment. [Aquarius hub](/sidereal-horoscope/aquarius/).
+
+### Pisces Moon
+Jupiter is your ruling planet, and spring is your best chapter: exalted in your 5th house of creativity, romance and study, with its 9th aspect on your Moon and on Saturn there. The Leo months in your 6th ask for work and routine, then Virgo brings Jupiter to your 7th. [Pisces hub](/sidereal-horoscope/pisces/).
+
+## Which nakshatras does Jupiter move through in 2027?
+
+Four, which is why the year changes tone so clearly:
+
+- **Magha** (ruled by Ketu), in Leo, from January until Jupiter leaves Leo, and again from June 25, 2027 to around the end of August: ancestors, lineage, mentors and earned authority.
+- **Ashlesha** (ruled by Mercury), in Cancer, for the whole Cancer chapter: psychology, healing, research and seeing through stories.
+- **Purva Phalguni** (ruled by Venus), in Leo, from about the end of August to early November: pleasure, romance, creativity and rest after effort.
+- **Uttara Phalguni** (ruled by the Sun), from early November into Virgo: commitments, contracts, patronage and keeping promises.
+
+## Jupiter 2027 key dates
+
+- January 24: Jupiter enters Cancer, retrograde.
+- February 10: the Sun opposes Jupiter, with the Sun at 27°48' Capricorn.
+- March 1: Jupiter meets Ketu at 25°27' Cancer.
+- March 16: Venus opposes Jupiter, with Venus at 23°56' Capricorn.
+- April 12: Jupiter turns direct at 22°45' Cancer.
+- April 19: Jupiter meets Ketu again at 22°49' Cancer.
+- June 25: Jupiter enters Leo.
+- August 19, 25 and 31: Mercury, then Venus, then the Sun meet Jupiter in Leo.
+- November 26: Jupiter enters Virgo.
 
 ## What comes after 2027?
 
