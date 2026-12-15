@@ -23,7 +23,7 @@
 - {date: 2026-12-08, kind: forecast, month: 2027-01, sign: leo, status: published, note: "published 2026-12-10"}
 - {date: 2026-12-10, kind: forecast, month: 2027-01, sign: cancer, status: published, note: "published 2026-12-12"}
 - {date: 2026-12-12, kind: forecast, month: 2027-01, sign: pisces, status: published, note: "published 2026-12-14"}
-- {date: 2026-12-14, kind: forecast, month: 2027-01, sign: virgo, status: planned}
+- {date: 2026-12-14, kind: forecast, month: 2027-01, sign: virgo, status: published, note: "published 2026-12-15 on request"}
 - {date: 2026-12-16, kind: forecast, month: 2027-01, sign: aries, status: planned}
 - {date: 2026-12-18, kind: forecast, month: 2027-01, sign: libra, status: planned}
 - {date: 2026-12-20, kind: forecast, month: 2027-01, sign: sagittarius, status: planned}
