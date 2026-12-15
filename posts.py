@@ -266,21 +266,22 @@ def window_label(s, e):
 
 # "What it could mean for you" column: a plain-language reading of each key date, from the event and the
 # house it falls in. Timing and themes only ("watch for", "a good day to"), never promised events.
-LIFE = {1: ("your energy, mood and how you come across", "the people you see every day"),
-        2: ("money, savings and the things you say", "family"),
-        3: ("messages, writing, short trips and your own courage", "siblings, neighbours or coworkers"),
-        4: ("home, family life and your peace of mind", "family or the people you live with"),
-        5: ("romance, fun, creative projects and children", "someone you're dating, a crush or your kids"),
-        6: ("your work routine, daily habits and to-do list", "coworkers or clients"),
-        7: ("your relationship and one-on-one partnerships", "a partner or close collaborator"),
-        8: ("shared money, debts, deep feelings and big changes", "a partner or anyone you share money with"),
-        9: ("learning, travel, beliefs and big-picture plans", "a teacher, mentor or someone far away"),
-        10: ("your career, reputation and public image", "a boss or someone with influence"),
-        11: ("income, friendships, networks and long-term goals", "friends or a group you belong to"),
-        12: ("rest, sleep, spending and quiet time alone", "people at a distance, or just yourself")}
-SHORT = {1: "your own needs", 2: "money", 3: "your daily messages and errands", 4: "home and family",
-         5: "romance and fun", 6: "work and routines", 7: "your relationship", 8: "shared money and deep feelings",
-         9: "big plans and beliefs", 10: "your career", 11: "friends and long-term goals", 12: "rest and time alone"}
+LIFE = {1: ("your health, energy and how you look and feel", "the people you see every day"),
+        2: ("money, savings and family", "family"),
+        3: ("short trips, messages and siblings", "siblings, neighbours or coworkers"),
+        4: ("family, home and your peace of mind", "family or the people you live with"),
+        5: ("romance, dating, fun and children", "someone you're dating, a crush or your kids"),
+        6: ("your health habits, daily routine and work", "coworkers or clients"),
+        7: ("love, your relationship and partnerships", "a partner or someone you're close to"),
+        8: ("shared money, debts and big life changes", "a partner or anyone you share money with"),
+        9: ("travel, learning and luck", "a teacher, mentor or someone far away"),
+        10: ("your career, reputation and work income", "a boss or someone with influence"),
+        11: ("income, gains, friends and goals", "friends or a group you belong to"),
+        12: ("rest, sleep, spending and travel abroad", "people far away, or just yourself")}
+# The life area each house speaks to, shown first in both columns.
+LABEL = {1: "Health", 2: "Money and family", 3: "Short trips", 4: "Family and home", 5: "Romance",
+         6: "Health and work", 7: "Love and partnership", 8: "Shared money", 9: "Travel and luck",
+         10: "Career", 11: "Money and friends", 12: "Rest and travel abroad"}
 INGRESS = {
     "Sun": "For the next month the spotlight is on {a}. A good time to take the lead and be seen.",
     "Mercury": "Calls, messages and paperwork turn to {a}. A good few weeks to talk things through with {w}.",
@@ -316,6 +317,13 @@ CONJ = [
     (("Sun", "Mars"), "High energy around {a}. Good for bold moves; watch for clashes with {w}.")]
 
 
+def area_label(e, sign):
+    h = house_of(e["sign"], sign)
+    if e["type"] == "opposition":
+        return f"{LABEL[h]} vs {LABEL[(h + 5) % 12 + 1].lower()}"
+    return LABEL[h]
+
+
 def meaning(e, sign):
     h = house_of(e["sign"], sign)
     a, w = LIFE[h]
@@ -325,7 +333,7 @@ def meaning(e, sign):
     elif t == "full_moon":
         txt = "Feelings peak around {a}. Something you started may come to a head; good for finishing, not forcing."
     elif t in ("solar_eclipse", "lunar_eclipse"):
-        txt = "A turning point around {a}. Watch for sudden news or a change of plan; stay flexible."
+        txt = "A turning point around {a}. Plans may shift; stay flexible and don't force big decisions."
     elif t == "ingress":
         txt = INGRESS.get(e["body"], OUTER)
     elif t == "station":
@@ -337,7 +345,7 @@ def meaning(e, sign):
                    "Two planets meet around {a}. A day to notice what's changing.")
     elif t == "opposition":
         h2 = (h + 5) % 12 + 1
-        return (f"A tug-of-war, with {SHORT[h]} on one side and {SHORT[h2]} on the other. "
+        return (f"A tug-of-war, with {LABEL[h].lower()} on one side and {LABEL[h2].lower()} on the other. "
                 "Watch for tension; try to balance both rather than pick a side.")
     else:
         txt = OUTER
@@ -353,7 +361,7 @@ def key_dates(events, sign, esc):
             h2 = (h + 5) % 12 + 1
             where = f"{ordinal(h)} and {ordinal(h2)} houses"
         rows.append(f"<tr><td>{fmt_date(e)}</td><td>{esc(describe(e))}</td><td>{esc(where)}</td>"
-                    f"<td class=\"focus\">{esc(meaning(e, sign))}</td></tr>")
+                    f"<td class=\"focus\"><strong>{esc(area_label(e, sign))}:</strong> {esc(meaning(e, sign))}</td></tr>")
     return ('<div class="table-wrap"><table class="sky"><thead><tr><th scope="col">Date (ET)</th>'
             f'<th scope="col">What happens</th><th scope="col">For a {esc(sign)} Moon</th>'
             '<th scope="col">What it could mean for you</th></tr></thead><tbody>'
@@ -370,12 +378,6 @@ ORDER = ["Sun", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Rahu", "Ketu",
 
 
 # "Focus on" column: what each planet asks of the life area (house) it sits in, counted from the sign.
-FOCUS_AREA = {1: "your body, energy and self-image", 2: "money, savings and how you speak", 3: "effort, writing, siblings and courage",
-              4: "home, family and inner peace", 5: "creativity, romance, children and study",
-              6: "work routines, health habits and problem solving", 7: "partners, clients and close one-on-ones",
-              8: "shared money, research and deep change", 9: "learning, teachers, travel and beliefs",
-              10: "career and your public reputation", 11: "income, friends, networks and goals",
-              12: "rest, sleep, spending and your inner life"}
 FOCUS_VERB = {"Sun": "Show up and lead in", "Mercury": "Plan, write and talk about", "Venus": "Bring ease and enjoyment to",
               "Mars": "Put energy into", "Jupiter": "Grow and learn through", "Saturn": "Be patient and consistent with",
               "Rahu": "Try something new in", "Ketu": "Simplify and let go in", "Uranus": "Stay open to change in",
@@ -386,7 +388,7 @@ FOCUS_VERB_R = {"Mercury": "Double-check plans around", "Venus": "Revisit what y
 
 def focus(body, retrograde, house):
     verb = FOCUS_VERB_R.get(body) if retrograde else None
-    return f"{verb or FOCUS_VERB[body]} {FOCUS_AREA[house]}"
+    return f"{verb or FOCUS_VERB[body]} {LIFE[house][0]}"
 
 
 def positions_table(positions, esc, rising=None, when="the start of the month"):
@@ -400,7 +402,7 @@ def positions_table(positions, esc, rising=None, when="the start of the month"):
         cells = f"<th scope=\"row\">{b}</th><td>{p['dms']} {p['sign']}{r}</td><td>{p['nakshatra']} {p['pada']}</td>"
         if rising:
             h = house_of(p['sign'], rising)
-            cells += f"<td>{ordinal(h)}</td><td class=\"focus\">{esc(focus(b, p['retrograde'], h))}</td>"
+            cells += f"<td>{ordinal(h)}</td><td class=\"focus\"><strong>{LABEL[h]}:</strong> {esc(focus(b, p['retrograde'], h))}</td>"
         rows.append(f"<tr>{cells}</tr>")
     return ('<div class="table-wrap"><table class="sky"><thead><tr>' + head + "</tr></thead><tbody>"
             + "".join(rows) + "</tbody></table></div>"
