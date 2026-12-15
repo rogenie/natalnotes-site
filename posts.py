@@ -287,17 +287,38 @@ def all_dates(sky_m, esc):
 ORDER = ["Sun", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Rahu", "Ketu", "Uranus", "Neptune", "Pluto"]
 
 
+# "Focus on" column: what each planet asks of the life area (house) it sits in, counted from the sign.
+FOCUS_AREA = {1: "your body, energy and self-image", 2: "money, savings and how you speak", 3: "effort, writing, siblings and courage",
+              4: "home, family and inner peace", 5: "creativity, romance, children and study",
+              6: "work routines, health habits and problem solving", 7: "partners, clients and close one-on-ones",
+              8: "shared money, research and deep change", 9: "learning, teachers, travel and beliefs",
+              10: "career and your public reputation", 11: "income, friends, networks and goals",
+              12: "rest, sleep, spending and your inner life"}
+FOCUS_VERB = {"Sun": "Show up and lead in", "Mercury": "Plan, write and talk about", "Venus": "Bring ease and enjoyment to",
+              "Mars": "Put energy into", "Jupiter": "Grow and learn through", "Saturn": "Be patient and consistent with",
+              "Rahu": "Try something new in", "Ketu": "Simplify and let go in", "Uranus": "Stay open to change in",
+              "Neptune": "Trust your intuition about", "Pluto": "Clear out what you've outgrown in"}
+FOCUS_VERB_R = {"Mercury": "Double-check plans around", "Venus": "Revisit what you value in", "Mars": "Finish old business in",
+                "Jupiter": "Rethink and deepen", "Saturn": "Rebuild the foundations of"}
+
+
+def focus(body, retrograde, house):
+    verb = FOCUS_VERB_R.get(body) if retrograde else None
+    return f"{verb or FOCUS_VERB[body]} {FOCUS_AREA[house]}"
+
+
 def positions_table(positions, esc, rising=None, when="the start of the month"):
     head = '<th scope="col">Planet</th><th scope="col">Position</th><th scope="col">Nakshatra</th>'
     if rising:
-        head += f'<th scope="col">House from {esc(rising)}</th>'
+        head += f'<th scope="col">House from {esc(rising)}</th><th scope="col">Focus on</th>'
     rows = []
     for b in ORDER:
         p = positions[b]
         r = " R" if p["retrograde"] else ""
         cells = f"<th scope=\"row\">{b}</th><td>{p['dms']} {p['sign']}{r}</td><td>{p['nakshatra']} {p['pada']}</td>"
         if rising:
-            cells += f"<td>{ordinal(house_of(p['sign'], rising))}</td>"
+            h = house_of(p['sign'], rising)
+            cells += f"<td>{ordinal(h)}</td><td class=\"focus\">{esc(focus(b, p['retrograde'], h))}</td>"
         rows.append(f"<tr>{cells}</tr>")
     return ('<div class="table-wrap"><table class="sky"><thead><tr>' + head + "</tr></thead><tbody>"
             + "".join(rows) + "</tbody></table></div>"

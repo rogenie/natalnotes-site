@@ -247,6 +247,7 @@ p { margin: 0 0 1em; }
 .sky thead th { color: var(--star); font-weight: 500; background: rgba(18,22,51,.75); white-space: nowrap; }
 .sky td:first-child, .sky tbody th { white-space: nowrap; color: var(--white); font-weight: 500; }
 .sky tr:last-child td, .sky tr:last-child th { border-bottom: 0; }
+.sky td.focus { min-width: 190px; color: var(--white); }
 .table-note { font-size: .84rem; color: var(--soft); }
 .jbox { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: center; margin: 44px 0; padding: 22px; border-radius: 18px; background: linear-gradient(160deg, rgba(18,22,51,.92), rgba(11,14,34,.92)); border: 1px solid var(--line); }
 .jbox-cover { border-radius: 4px; box-shadow: 0 14px 30px rgba(0,0,0,.55), 0 0 30px rgba(255,92,170,.2); }
