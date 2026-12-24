@@ -27,7 +27,7 @@
 - {date: 2026-12-16, kind: forecast, month: 2027-01, sign: aries, status: published, note: "published 2026-12-18"}
 - {date: 2026-12-18, kind: forecast, month: 2027-01, sign: libra, status: published, note: "published 2026-12-20"}
 - {date: 2026-12-20, kind: forecast, month: 2027-01, sign: sagittarius, status: published, note: "published 2026-12-22"}
-- {date: 2026-12-22, kind: forecast, month: 2027-01, sign: capricorn, status: planned}
+- {date: 2026-12-22, kind: forecast, month: 2027-01, sign: capricorn, status: published, note: "published 2026-12-24"}
 - {date: 2026-12-24, kind: forecast, month: 2027-01, sign: gemini, status: planned}
 - {date: 2026-12-26, kind: forecast, month: 2027-01, sign: taurus, status: planned}
 - {date: 2026-12-28, kind: forecast, month: 2027-01, sign: aquarius, status: planned}
