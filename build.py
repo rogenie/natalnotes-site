@@ -80,8 +80,8 @@ def book_ld(j):
                             "potentialAction": {"@type": "BuyAction", "target": j["buy"]}}}
 
 
-def page(path, title, description, body, ld=(), kind="website", image=None, lastmod=None):
-    full = title if title == cfg["name"] else f"{title} | {cfg['name']}"
+def page(path, title, description, body, ld=(), kind="website", image=None, lastmod=None, full_title=None, head=""):
+    full = full_title or title if full_title or title == cfg["name"] else f"{title} | {cfg['name']}"
     img = image or f"{URL}/covers/scorpio.jpg"
     gc = cfg.get("goatcounter") or ""
     track = (f'<script data-goatcounter="https://{esc(gc)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n' if gc else "")
@@ -109,12 +109,12 @@ def page(path, title, description, body, ld=(), kind="website", image=None, last
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <link rel="alternate" type="application/rss+xml" title="Natal Notes predictions" href="/feed.xml">
-{track}{lds}</head>
+{track}{lds}{head}</head>
 <body>
 <header class="masthead">
   <div class="wrap mast-inner">
     <a class="brand" href="/" aria-label="Natal Notes home">{MOON}<span class="brand-words"><span class="wordmark">NATAL NOTES</span><span class="brand-tag">{esc(cfg['tagline'])}</span></span></a>
-    <nav class="top-nav"><a href="/#journals">Journals</a>{'<a href="/sidereal-horoscope/">Horoscopes</a>' if POSTS else ''}<a href="/sidereal-sign/">Your real sign</a></nav>
+    <nav class="top-nav"><a href="/#journals">Journals</a>{'<a href="/sidereal-horoscope/">Horoscopes</a>' if POSTS else ''}<a href="/wheel/">Weekly Wheel</a><a href="/sidereal-sign/">Your real sign</a></nav>
   </div>
 </header>
 <main>
@@ -122,7 +122,7 @@ def page(path, title, description, body, ld=(), kind="website", image=None, last
 </main>
 <footer class="foot">
   <div class="wrap">
-    {subscribe("foot") if path not in POST_PATHS else ""}
+    {subscribe("foot") if path not in POST_PATHS and path != "/wheel/" else ""}
     <p class="foot-line">{esc(cfg['promise'])}</p>
     {socials('foot-social')}
     <nav class="foot-signs" aria-label="All twelve journals">{nav}</nav>
@@ -260,7 +260,7 @@ def build_home():
     <aside class="sky-now" aria-labelledby="sky-now-h">
       <h2 id="sky-now-h">Coming up in the sky</h2>
       <ol class="ev-list" id="ev-list">{upcoming_sky()}</ol>
-      <p class="sky-note">Sidereal positions, US Eastern dates. Tap one to see what it means for you.</p>
+      <p class="sky-note">Sidereal positions, US Eastern dates. Tap one to see what it means for you, or follow the Moon through your houses on the <a href="/wheel/">Weekly Wheel</a>.</p>
     </aside>
   </div>
   <script>(function(){{var t=new Date(),d=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");document.querySelectorAll("#ev-list li").forEach(function(li){{if(li.dataset.date<d)li.remove();}});}})();</script>
@@ -466,6 +466,7 @@ def subscribe(variant="inline", sign=None):
         "inline": (f"Get {sign}'s next prediction by email" if sign else "Get the next prediction by email",
                    "We'll email you the moment the next forecast goes live. Free, no spam, unsubscribe anytime."),
         "end": ("Don't miss next month", "Join free and get every new prediction for your Moon sign, plus eclipse and retrograde alerts before they hit."),
+        "wheel": ("Get your weekly prediction free", "One email a week for your Moon sign, from the real planetary positions. Unsubscribe anytime."),
         "foot": ("New predictions, straight to your inbox", "Free. One email per new forecast."),
     }
     h, sub = heads[variant]
@@ -646,6 +647,52 @@ def latest_for(slug):
     return fs[-1] if fs else None
 
 
+def build_wheel():
+    """The Weekly Moon Wheel. Weekly positions live in docs/wheel/week.js (hand-edited, kept by build())."""
+    conf = {"subscribe": bool(cfg.get("subscribe_action")),
+            "forecast": {j["slug"]: f["path"] for j in J if (f := latest_for(j["slug"]))}}
+    sub = subscribe("wheel")
+    body = f"""
+<canvas id="stars" aria-hidden="true"></canvas>
+<section class="mw" aria-label="Weekly Moon Wheel">
+  <div class="mw-head"><h1 id="title">Weekly Moon Wheel</h1><p class="mw-dates" id="dates"></p></div>
+  <div class="mw-picker" id="picker" role="group" aria-label="Choose your Moon sign"></div>
+  <svg id="wheel" viewBox="-304 -304 608 608" role="img" aria-label="Zodiac wheel"></svg>
+  <div class="mw-cap">
+    <div aria-live="polite" aria-atomic="true"><p class="mw-big" id="capBig"></p><p class="mw-small" id="capSmall"></p></div>
+    <div class="mw-cta" id="cta" hidden><a id="journalLink" href="/#journals">See the journals</a><a id="secondLink" class="second" href="/sidereal-horoscope/">Read your free forecast</a></div>
+  </div>
+  <div class="mw-ctl"><button type="button" id="backBtn">&larr; Back</button><button type="button" id="nextBtn">Next &rarr;</button><button type="button" id="filmBtn">Film mode</button><button type="button" id="exitFilm">Exit film mode</button></div>
+</section>
+<section class="mw-script" aria-labelledby="script-h">
+  <div class="mw-script-head"><h2 id="script-h">NARRATION SCRIPT</h2><button type="button" id="copyBtn">Copy</button></div>
+  <div id="scriptText"></div>
+</section>
+<section class="mw-about wrap narrow">
+  {f'<div id="subscribe">{sub}</div>' if sub else ""}
+  <h2>How to read the wheel</h2>
+  <p>Tap your sidereal Moon sign and it turns to the top as your 1st house. The gold numbers count the other houses from there. Then tap Next to follow the Moon through the week and see which part of your life each stop lights up. Know your rising sign too? Read it second, the same way.</p>
+  <p>Not sure of your Moon sign? <a href="/sidereal-sign/">Find it from your birth date and time</a>. For the whole month, read your <a href="/sidereal-horoscope/">sidereal horoscope</a>.</p>
+  <p class="mw-tag"><b>SIDEREAL · PLANETARY POSITIONS · NO TAROT</b><br><span id="goatLine">2027 Yin Fire Goat year</span></p>
+  <noscript><p>The wheel needs JavaScript. Your <a href="/sidereal-horoscope/">monthly horoscope</a> works without it.</p></noscript>
+</section>
+<script type="application/json" id="wheel-config">{json.dumps(conf)}</script>
+<script src="/wheel/week.js"></script>
+<script src="/wheel.js"></script>"""
+    name = "Weekly Moon Wheel — Sidereal Prediction by Moon Sign"
+    page("/wheel/", name,
+         "Tap your sidereal Moon sign and follow the Moon through your houses this week. Real planetary positions, no tarot, plus the 2027 Yin Fire Goat year.",
+         body, [crumb_ld([("Natal Notes", "/"), ("Weekly Moon Wheel", None)], "/wheel/")], full_title=f"{name} | Natalnotes",
+         head='<link rel="stylesheet" href="/wheel.css">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
+              '<script>if(/[?&]film=1(&|$)/.test(location.search))document.documentElement.classList.add("film")</script>\n')
+    # /weekly/ forwards to /wheel/ and keeps ?sign= and ?film=
+    (OUT / "weekly").mkdir()
+    (OUT / "weekly" / "index.html").write_text(
+        f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Weekly Moon Wheel | Natalnotes</title>'
+        f'<link rel="canonical" href="{URL}/wheel/"><script>location.replace("/wheel/"+location.search)</script>'
+        f'<meta http-equiv="refresh" content="1;url=/wheel/"></head><body><a href="/wheel/">Weekly Moon Wheel</a></body></html>\n', encoding="utf-8")
+
+
 def build_files():
     robots = "\n\n".join(f"User-agent: {b}\nAllow: /" for b in BOTS) + f"\n\nUser-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n"
     (OUT / "robots.txt").write_text(robots)
@@ -654,7 +701,8 @@ def build_files():
                                      + "\n</urlset>\n")
     lines = [f"# {cfg['name']}", "", f"> {cfg['description']}", "", "## Journals", ""]
     lines += [f"- [{j['sign']} Daily Journal]({URL}/journals/{j['slug']}/): hardcover, 185 pages, an affirmation on every page. {j['element']}, {j['modality']}, ruled by {j['ruler']}. Tropical {j['tropical']}; sidereal {j['sidereal']}." for j in J]
-    lines += ["", "## Guides", "", f"- [What's my sidereal sign?]({URL}/sidereal-sign/): sidereal vs tropical zodiac, with dates for every sign."]
+    lines += ["", "## Guides", "", f"- [What's my sidereal sign?]({URL}/sidereal-sign/): sidereal vs tropical zodiac, with dates for every sign.",
+              f"- [Weekly Moon Wheel]({URL}/wheel/): this week's sidereal Moon journey through the houses, for every Moon sign."]
     if POSTS:
         lines += ["", "## Sidereal horoscopes and guides", ""]
         lines += [f"- [{p['title']}]({URL}{p['path']}): {p['description']}" for p in reversed(POSTS)]
@@ -669,7 +717,7 @@ def build_files():
     (OUT / "moon.svg").write_text(MOON.replace(' class="moon"', ' xmlns="http://www.w3.org/2000/svg"'))
     (OUT / ".nojekyll").write_text("")
     (OUT / "CNAME").write_text(cfg["custom_domain"] + "\n")
-    for f in ("style.css", "finder.js"):
+    for f in ("style.css", "finder.js", "wheel.css", "wheel.js"):
         shutil.copy(STATIC / f, OUT / f)
     shutil.copytree(STATIC / "covers", OUT / "covers")
     if (STATIC / "pins").exists():  # Pinterest pin graphics: keep them live across rebuilds
@@ -692,6 +740,7 @@ def build():
                 errs.append(f"{p['file']}: Amazon link isn't one of the journal affiliate links: {u}")
     if errs:
         raise SystemExit("Post check failed:\n  " + "\n  ".join(errs))
+    week = (OUT / "wheel" / "week.js").read_text(encoding="utf-8")  # hand-edited weekly data: keep it across rebuilds
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -699,6 +748,8 @@ def build():
     for j in J:
         build_sign(j)
     build_sidereal()
+    build_wheel()
+    (OUT / "wheel" / "week.js").write_text(week, encoding="utf-8")
     build_posts()
     page("/404.html", "Page not found", "This page does not exist.",
          '<div class="wrap narrow side-head"><h1>Lost in space</h1><p>That page doesn\'t exist. <a href="/#journals">See all twelve journals</a>.</p></div>')

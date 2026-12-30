@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Moon Wheel — Sidereal Prediction by Moon Sign | Natalnotes</title>
+<meta name="description" content="Tap your sidereal Moon sign and follow the Moon through your houses this week. Real planetary positions, no tarot, plus the 2027 Yin Fire Goat year.">
+<link rel="canonical" href="https://mynatalnotes.com/wheel/">
+<meta name="theme-color" content="#050610">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Natal Notes">
+<meta property="og:title" content="Weekly Moon Wheel — Sidereal Prediction by Moon Sign">
+<meta property="og:description" content="Tap your sidereal Moon sign and follow the Moon through your houses this week. Real planetary positions, no tarot, plus the 2027 Yin Fire Goat year.">
+<meta property="og:url" content="https://mynatalnotes.com/wheel/">
+<meta property="og:image" content="https://mynatalnotes.com/covers/scorpio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/moon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Natal Notes predictions" href="/feed.xml">
+<script data-goatcounter="https://mynatalnotes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Natal Notes", "url": "https://mynatalnotes.com/", "slogan": "Your sign explains you. Your journal changes you.", "sameAs": ["https://www.tiktok.com/@natalnotes", "https://www.youtube.com/channel/UCrTdxWYXHs6xyHX8adUuMjQ", "https://www.facebook.com/845874061938683"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Natal Notes", "item": "https://mynatalnotes.com/"}, {"@type": "ListItem", "position": 2, "name": "Weekly Moon Wheel", "item": "https://mynatalnotes.com/wheel/"}]}</script>
+<link rel="stylesheet" href="/wheel.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>if(/[?&]film=1(&|$)/.test(location.search))document.documentElement.classList.add("film")</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="brand" href="/" aria-label="Natal Notes home"><svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="mg" cx="35%" cy="40%" r="70%"><stop offset="0" stop-color="#f0b07a"/><stop offset="1" stop-color="#b8682f"/></radialGradient></defs><path d="M42 6a27 27 0 1 0 16 44A23 23 0 1 1 42 6z" fill="url(#mg)"/></svg><span class="brand-words"><span class="wordmark">NATAL NOTES</span><span class="brand-tag">I don&#x27;t chase, I attract</span></span></a>
+    <nav class="top-nav"><a href="/#journals">Journals</a><a href="/sidereal-horoscope/">Horoscopes</a><a href="/wheel/">Weekly Wheel</a><a href="/sidereal-sign/">Your real sign</a></nav>
+  </div>
+</header>
+<main>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<section class="mw" aria-label="Weekly Moon Wheel">
+  <div class="mw-head"><h1 id="title">Weekly Moon Wheel</h1><p class="mw-dates" id="dates"></p></div>
+  <div class="mw-picker" id="picker" role="group" aria-label="Choose your Moon sign"></div>
+  <svg id="wheel" viewBox="-304 -304 608 608" role="img" aria-label="Zodiac wheel"></svg>
+  <div class="mw-cap">
+    <div aria-live="polite" aria-atomic="true"><p class="mw-big" id="capBig"></p><p class="mw-small" id="capSmall"></p></div>
+    <div class="mw-cta" id="cta" hidden><a id="journalLink" href="/#journals">See the journals</a><a id="secondLink" class="second" href="/sidereal-horoscope/">Read your free forecast</a></div>
+  </div>
+  <div class="mw-ctl"><button type="button" id="backBtn">&larr; Back</button><button type="button" id="nextBtn">Next &rarr;</button><button type="button" id="filmBtn">Film mode</button><button type="button" id="exitFilm">Exit film mode</button></div>
+</section>
+<section class="mw-script" aria-labelledby="script-h">
+  <div class="mw-script-head"><h2 id="script-h">NARRATION SCRIPT</h2><button type="button" id="copyBtn">Copy</button></div>
+  <div id="scriptText"></div>
+</section>
+<section class="mw-about wrap narrow">
+  
+  <h2>How to read the wheel</h2>
+  <p>Tap your sidereal Moon sign and it turns to the top as your 1st house. The gold numbers count the other houses from there. Then tap Next to follow the Moon through the week and see which part of your life each stop lights up. Know your rising sign too? Read it second, the same way.</p>
+  <p>Not sure of your Moon sign? <a href="/sidereal-sign/">Find it from your birth date and time</a>. For the whole month, read your <a href="/sidereal-horoscope/">sidereal horoscope</a>.</p>
+  <p class="mw-tag"><b>SIDEREAL · PLANETARY POSITIONS · NO TAROT</b><br><span id="goatLine">2027 Yin Fire Goat year</span></p>
+  <noscript><p>The wheel needs JavaScript. Your <a href="/sidereal-horoscope/">monthly horoscope</a> works without it.</p></noscript>
+</section>
+<script type="application/json" id="wheel-config">{"subscribe": false, "forecast": {"aries": "/sidereal-horoscope/aries/january-2027/", "taurus": "/sidereal-horoscope/taurus/january-2027/", "gemini": "/sidereal-horoscope/gemini/january-2027/", "cancer": "/sidereal-horoscope/cancer/january-2027/", "leo": "/sidereal-horoscope/leo/january-2027/", "virgo": "/sidereal-horoscope/virgo/january-2027/", "libra": "/sidereal-horoscope/libra/january-2027/", "scorpio": "/sidereal-horoscope/scorpio/january-2027/", "sagittarius": "/sidereal-horoscope/sagittarius/january-2027/", "capricorn": "/sidereal-horoscope/capricorn/january-2027/", "aquarius": "/sidereal-horoscope/aquarius/january-2027/", "pisces": "/sidereal-horoscope/pisces/january-2027/"}}</script>
+<script src="/wheel/week.js"></script>
+<script src="/wheel.js"></script>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    
+    <p class="foot-line">Your sign explains you. Your journal changes you.</p>
+    <nav class="foot-social" aria-label="Natal Notes on social media"><a href="https://www.tiktok.com/@natalnotes" rel="me noopener" target="_blank" aria-label="Natal Notes on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.8-.4-4-1.2v6.1c0 3.4-2.7 6-6.1 6S4.4 18.4 4.4 15s2.7-6 6.1-6c.3 0 .6 0 .9.1v3.3a2.9 2.9 0 1 0 2 2.7V3h3.2z" fill="currentColor"/></svg><span>TikTok</span></a><a href="https://www.youtube.com/channel/UCrTdxWYXHs6xyHX8adUuMjQ" rel="me noopener" target="_blank" aria-label="Natal Notes on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2C1.1 8.9 1.1 12 1.1 12s0 3.1.4 4.8a2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM9.8 15.1V8.9l5.6 3.1-5.6 3.1z" fill="currentColor"/></svg><span>YouTube</span></a><a href="https://www.facebook.com/845874061938683" rel="me noopener" target="_blank" aria-label="Natal Notes on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.9v-7.6h2.6l.4-3h-3V9.4c0-.9.3-1.5 1.5-1.5h1.6V5.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6v7.6h3.1z" fill="currentColor"/></svg><span>Facebook</span></a></nav>
+    <nav class="foot-signs" aria-label="All twelve journals"><a href="/journals/aries/">Aries</a><a href="/journals/taurus/">Taurus</a><a href="/journals/gemini/">Gemini</a><a href="/journals/cancer/">Cancer</a><a href="/journals/leo/">Leo</a><a href="/journals/virgo/">Virgo</a><a href="/journals/libra/">Libra</a><a href="/journals/scorpio/">Scorpio</a><a href="/journals/sagittarius/">Sagittarius</a><a href="/journals/capricorn/">Capricorn</a><a href="/journals/aquarius/">Aquarius</a><a href="/journals/pisces/">Pisces</a></nav>
+    <p class="fine">Contact: <a href="mailto:soul@mynatalnotes.com">soul@mynatalnotes.com</a></p>
+    <p class="fine">As an Amazon Associate, Natal Notes earns from qualifying purchases. Our forecasts describe planetary timing for reflection and planning, not certainties, and are never medical, legal or financial advice. &copy; 2026 Natal Notes, a 9nth Dimension LLC brand.</p>
+  </div>
+</footer>
+</body>
+</html>

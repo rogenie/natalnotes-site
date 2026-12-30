@@ -1,7 +1,8 @@
 # Natal Notes site — how to work in this repo
 
 Static site for mynatalnotes.com, served by GitHub Pages from `docs/` on `main`.
-`pip install pyyaml markdown pyswisseph`, then `python3 build.py` regenerates `docs/`. Never hand-edit `docs/`.
+`pip install pyyaml markdown pyswisseph`, then `python3 build.py` regenerates `docs/`. Never hand-edit `docs/`,
+except `docs/wheel/week.js` (the Weekly Wheel's data, below).
 
 ## Files
 - `content/journals.yml` the 12 journals (Amazon links). `content/site.yml` settings.
@@ -10,6 +11,12 @@ Static site for mynatalnotes.com, served by GitHub Pages from `docs/` on `main`.
 - `static/pins/` Pinterest pin graphics (copied to `docs/pins/` by the build, so they survive rebuilds). Never save pins straight into `docs/`.
 - `sky.py` the ephemeris engine. `python3 sky.py 2027-01` writes `content/sky/2027-01.json`
   and prints every date, degree and nakshatra for the month. Sidereal, Lahiri ayanamsa, mean node, US Eastern time.
+
+## Weekly Moon Wheel (/wheel/, alias /weekly/)
+- `static/wheel.js`, `static/wheel.css`, `build_wheel()` in `build.py`. Links: `/wheel/?sign=virgo`, `/wheel/?film=1`.
+- Weekly data is the one hand-edited file in docs: `docs/wheel/week.js`. The build keeps it, so an edit there goes live on push without a build.
+- `python3 wheel_week.py 2027-01-07` prints the block for any 7 days from `sky.py`; add `--write` to save it.
+- While `subscribe_action` in `site.yml` is blank, the wheel offers the free forecast where the subscribe line goes. It switches by itself.
 
 ## Brand
 - Reader: women 22-40 who know their sun, moon and rising and want depth, not fluff.
