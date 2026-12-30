@@ -21,7 +21,8 @@ Static site for mynatalnotes.com, served by GitHub Pages from `docs/` on `main`.
   1. `python3 wheel_data.py 2027-01-07 28` prints the facts for each stop of the next 28 days and marks the ones that need lines.
   2. Write only from those facts: which planets sit with the Moon, which aspect it, the sign's ruler, New or Full Moon, and the
      house for each sign. Planets only, never tarot. Never a planet, house or event the brief doesn't list.
-  3. One or two spoken sentences, 15-30 words, for a voice-over: the planet reason, then one concrete thing to do. Brand voice,
+  3. One or two spoken sentences, 15-30 words, read aloud and shown as the caption under the wheel: the planet reason, then what it
+     means in her actual life (work, money, love, home, friends, rest) as one concrete thing to do, in words a beginner understands. Brand voice,
      no doom, no promises, no dashes or quote marks. Don't repeat the house number or date (the script says them just before),
      and don't refer to a time inside the stop, because a week can begin partway through it. No line may repeat an earlier file.
   4. Run the command again: every stop must say `written` with no WARNING, then `python3 build.py`.

@@ -148,6 +148,7 @@
     });
   }
 
+  function lineFor(j) { return j.fresh ? j.fresh[moon] : HOUSE_LINE[houseOf(j.sign)]; }
   function houseOf(sign) { return (sign - moon + 12) % 12; }
 
   function render() {
@@ -174,7 +175,7 @@
     hubName.textContent = choosing ? "TAP YOUR" : name.toUpperCase();
     hubMoon.textContent = choosing ? "MOON SIGN" : "MOON";
 
-    var big, small;
+    var big, small, area = "";
     if (choosing) {
       big = "Tap your Moon sign"; small = "Watch where the Moon travels in your chart this week";
     } else if (step < 0) {
@@ -182,13 +183,15 @@
     } else if (j) {
       var h = houseOf(j.sign);
       big = j.date + " · Moon in " + SIGNS[j.sign] + ", your " + ORD[h] + " house";
-      small = HOUSE_MEANING[h] + (j.note ? " · " + j.note : "");
+      area = HOUSE_MEANING[h];
+      small = lineFor(j); // what it means in real life: the same words the script says
     } else {
       big = "Write it in your " + name + " journal";
       small = film ? "On Amazon, link in bio · or " + (CFG.subscribe ? "subscribe free" : "read your free forecast") + " at mynatalnotes.com"
         : "185 lined pages, an affirmation on every one. Sold on Amazon.";
     }
     $("capBig").textContent = big;
+    $("capArea").textContent = area;
     $("capSmall").textContent = small;
     var slug = name.toLowerCase();
     $("cta").hidden = !last;
@@ -209,7 +212,7 @@
     journey.forEach(function (j) {
       var h = houseOf(j.sign);
       out.push(["Slide to " + SIGNS[j.sign].toUpperCase() + " " + ORD[h].toUpperCase(),
-        cap(j.date) + (j.here ? ", the Moon starts in " : ", the Moon enters ") + SIGNS[j.sign] + ", your " + ORD[h] + " house of " + HOUSE_MEANING[h].replace(" + ", " and ") + ". " + (j.fresh ? j.fresh[moon] : HOUSE_LINE[h])]);
+        cap(j.date) + (j.here ? ", the Moon starts in " : ", the Moon enters ") + SIGNS[j.sign] + ", your " + ORD[h] + " house of " + HOUSE_MEANING[h].replace(" + ", " and ") + ". " + lineFor(j)]);
     });
     out.push(["Tap journal", goat + "Write it in your " + name + " journal, on Amazon, link in bio. Or " +
       (CFG.subscribe ? "subscribe free at mynatalnotes.com for your weekly prediction." : "read your free " + name + " Moon forecast at mynatalnotes.com.")]);

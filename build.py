@@ -666,7 +666,7 @@ def build_wheel():
   <div class="mw-picker" id="picker" role="group" aria-label="Choose your Moon sign"></div>
   <svg id="wheel" viewBox="-304 -304 608 608" role="img" aria-label="Zodiac wheel"></svg>
   <div class="mw-cap">
-    <div aria-live="polite" aria-atomic="true"><p class="mw-big" id="capBig"></p><p class="mw-small" id="capSmall"></p></div>
+    <div aria-live="polite" aria-atomic="true"><p class="mw-big" id="capBig"></p><p class="mw-area" id="capArea"></p><p class="mw-small" id="capSmall"></p></div>
     <div class="mw-cta" id="cta" hidden><a id="journalLink" href="/#journals">See the journals</a><a id="secondLink" class="second" href="/sidereal-horoscope/">Read your free forecast</a></div>
   </div>
   <div class="mw-ctl"><button type="button" id="backBtn">&larr; Back</button><button type="button" id="nextBtn">Next &rarr;</button><button type="button" id="filmBtn">Film mode</button><button type="button" id="exitFilm">Exit film mode</button></div>
