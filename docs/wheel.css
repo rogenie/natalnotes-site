@@ -44,6 +44,9 @@ body { --bg: #090a1c; --cream: #f7f0dd; --gold: #c9a227; --muted: #bdb9d3; --pan
 .mw-script-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 .mw-script h2 { margin: 0; color: #e6bd3a; font-size: 16px; letter-spacing: .1em; }
 .mw-script button { min-height: 44px; min-width: 92px; background: transparent; color: var(--cream); border: 1px solid var(--gold); border-radius: 999px; padding: 6px 18px; cursor: pointer; font: 500 16px var(--sans); }
+.mw-start { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--muted); }
+.mw-start input { min-height: 44px; font: 500 16px var(--sans); color: var(--white); background: var(--night); border: 1px solid var(--edge); border-radius: 12px; padding: 6px 12px; color-scheme: dark; }
+.mw-start [hidden] { display: none; }
 #scriptText { font-size: 20px; line-height: 1.55; }
 #scriptText p { margin: 0 0 1em; }
 #scriptText p:last-child { margin: 0; }

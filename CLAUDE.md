@@ -1,8 +1,7 @@
 # Natal Notes site — how to work in this repo
 
 Static site for mynatalnotes.com, served by GitHub Pages from `docs/` on `main`.
-`pip install pyyaml markdown pyswisseph`, then `python3 build.py` regenerates `docs/`. Never hand-edit `docs/`,
-except `docs/wheel/week.js` (the Weekly Wheel's data, below).
+`pip install pyyaml markdown pyswisseph`, then `python3 build.py` regenerates `docs/`. Never hand-edit `docs/`.
 
 ## Files
 - `content/journals.yml` the 12 journals (Amazon links). `content/site.yml` settings.
@@ -14,8 +13,9 @@ except `docs/wheel/week.js` (the Weekly Wheel's data, below).
 
 ## Weekly Moon Wheel (/wheel/, alias /weekly/)
 - `static/wheel.js`, `static/wheel.css`, `build_wheel()` in `build.py`. Links: `/wheel/?sign=virgo`, `/wheel/?film=1`.
-- Weekly data is the one hand-edited file in docs: `docs/wheel/week.js`. The build keeps it, so an edit there goes live on push without a build.
-- `python3 wheel_week.py 2027-01-07` prints the block for any 7 days from `sky.py`; add `--write` to save it.
+- Nothing is updated by hand. The page shows the 7 days from today (US Eastern) by itself; `?start=2027-01-07` or the
+  date box above the script shows any other 7 days, for filming ahead.
+- Positions: `wheel_data.py` computes them from `sky.py` on every build into `docs/wheel/sky.js`, through the end of the year after next.
 - While `subscribe_action` in `site.yml` is blank, the wheel offers the free forecast where the subscribe line goes. It switches by itself.
 
 ## Brand

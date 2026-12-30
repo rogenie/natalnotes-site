@@ -1,4 +1,5 @@
-/* Weekly Moon Wheel. The weekly positions are NOT here: edit docs/wheel/week.js. */
+/* Weekly Moon Wheel. Shows the 7 days from today (US Eastern), or from ?start=2027-01-07.
+   Positions come from docs/wheel/sky.js, which build.py computes. Nothing here is edited weekly. */
 (function () {
   "use strict";
   var T = "\uFE0E"; // text style, so iPad draws ♍ ♀ ♂ as plain symbols and not colored emoji
@@ -21,8 +22,9 @@
     "Your circle is the opportunity. Ask, connect, collect.",
     "Rest more, spend less, don't force an answer."];
   var ELEMENT = ["Fire", "Earth", "Air", "Water"]; // sign index % 4
-  // Year of the Yin Fire Goat: "before" runs until Feb 5, 2027; "live" takes over by itself on Feb 6.
-  var GOAT_START = new Date(2027, 1, 6);
+  // Year of the Yin Fire Goat: "before" until Feb 5, 2027, "live" from Feb 6, and no line once the next lunar year starts.
+  var GOAT_START = "2027-02-06", GOAT_END = "2028-01-26";
+  function goatState() { return start < GOAT_START ? "before" : start < GOAT_END ? "live" : ""; }
   var GOAT = {
     before: {
       Fire: "2027 is the Yin Fire Goat year, starting February 6. Fire is your element, so the year ahead feeds your flame. Use these weeks to set the routine that tends it, so you don't burn out proving yourself.",
@@ -41,26 +43,49 @@
   function $(id) { return document.getElementById(id); }
   var root = document.documentElement;
   var CFG = JSON.parse($("wheel-config").textContent); // written by build.py: journal and forecast links, subscribe on/off
-  var week = window.WEEK;
+  var SKY = window.MOON_SKY;
 
-  function signIndex(s) {
-    if (typeof s === "number") return s >= 0 && s < 12 ? s : -1;
-    var t = String(s).trim().toLowerCase();
-    return SIGNS.findIndex(function (n) { return n.toLowerCase() === t; });
+  function signIndex(s) { return SIGNS.findIndex(function (n) { return n.toLowerCase() === String(s).trim().toLowerCase(); }); }
+
+  /* ---------- the 7 days, cut from the computed sky (dates are YYYY-MM-DD text, so they compare in order) ---------- */
+  var MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  function plus(day, n) { var d = new Date(day + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function dayLabel(day) { return MON[+day.slice(5, 7) - 1] + " " + +day.slice(8); }
+  function today() {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + "-" + p.month + "-" + p.day;
   }
-  var ok = week && week.dates && Array.isArray(week.moonJourney) && Array.isArray(week.planets) &&
-    week.moonJourney.length && week.moonJourney.concat(week.planets).every(function (x) { return signIndex(x.sign) >= 0; });
-  if (!ok) {
-    $("title").textContent = "Moon Wheel";
-    $("capBig").textContent = "This week's positions are being updated";
-    $("capSmall").textContent = "Please check back in a few minutes.";
-    console.warn("docs/wheel/week.js has a typo: check quotes, commas and sign names.");
-    return;
+  function usable(day) { return !!SKY && /^\d{4}-\d\d-\d\d$/.test(day || "") && day >= SKY.from && plus(day, 6) <= SKY.to; }
+  var start = "", dates = "", journey = [], planets = [];
+  function loadWeek(day) {
+    var end = plus(day, 6), mid = plus(day, 3), stops = [], before = null;
+    SKY.moon.forEach(function (m) { if (m[0] < day) before = m; else if (m[0] <= end) stops.push(m); });
+    if (before && !(stops[0] && stops[0][0] === day)) stops.unshift(before); // the sign the Moon is already in
+    start = day;
+    dates = dayLabel(day) + " – " + dayLabel(end) + " · SIDEREAL";
+    journey = stops.map(function (m) {
+      var here = m[0] < day, notes = m[2].filter(function (n) { return n[0] >= day; }).map(function (n) { return n[1]; });
+      return { sign: m[1], date: dayLabel(here ? day : m[0]), here: here,
+        note: notes.join(" · ") || (here ? "Moon starts the week here" : "Moon enters " + SIGNS[m[1]]) };
+    });
+    planets = SKY.planets.map(function (p) {
+      var s = p.at[0][1];
+      p.at.forEach(function (a) { if (a[0] <= mid) s = a[1]; });
+      return { sign: s, name: p.label, text: p.glyph + T + " " + p.label.toUpperCase() };
+    });
   }
-  var journey = week.moonJourney.map(function (j) { return { sign: signIndex(j.sign), date: String(j.date), note: j.note || "" }; });
-  var planets = week.planets.map(function (p) { return { sign: signIndex(p.sign), text: p.glyph + T + " " + String(p.label).toUpperCase() }; });
 
   var q = new URLSearchParams(location.search);
+  var first = usable(q.get("start")) ? q.get("start") : today();
+  if (!usable(first)) {
+    $("title").textContent = "Moon Wheel";
+    $("capBig").textContent = "This week's positions are being updated";
+    $("capSmall").textContent = "Please check back soon.";
+    return;
+  }
+  loadWeek(first);
   var wanted = signIndex(q.get("sign") || "");
   var film = root.classList.contains("film"); // set in <head> from ?film=1 so nothing flashes
   // ?film=1 with no sign: the wheel waits, and the first sign tapped on it turns to the top.
@@ -128,11 +153,14 @@
     var n = journey.length, j = step >= 0 && step < n ? journey[step] : null, last = step >= n, name = SIGNS[moon];
     Array.prototype.forEach.call($("picker").children, function (b, i) { b.setAttribute("aria-pressed", String(!choosing && i === moon)); });
     $("title").textContent = choosing ? "Weekly Moon Wheel" : name + " Moon";
-    $("dates").textContent = week.dates;
+    $("dates").textContent = dates;
     sectors.forEach(function (s, i) {
       s.setAttribute("class", "sector" + (!choosing && i === moon ? " moon" : "") + (j && j.sign === i ? " step" : ""));
       houses[i].textContent = choosing ? "" : houseOf(i) + 1;
-      var lines = planets.filter(function (p) { return p.sign === i; }).map(function (p) { return [p.text, "planet"]; });
+      var lines = planets.filter(function (p) {
+        // when the Moon meets a planet, show them together even if that planet changes sign mid-week
+        return (j && j.note.indexOf("meets " + p.name) >= 0 ? j.sign : p.sign) === i;
+      }).map(function (p) { return [p.text, "planet"]; });
       if (j && j.sign === i) lines.unshift(["☽" + T + " MOON", "planet moonmark"], [j.date, "planet moonmark"]);
       var g = marks[i], gap = Math.min(20, 76 / Math.max(1, lines.length));
       while (g.firstChild) g.removeChild(g.firstChild);
@@ -175,14 +203,14 @@
   /* ---------- narration script ---------- */
   function cap(s) { return s.toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }); }
   function buildScript() {
-    var name = SIGNS[moon], goat = GOAT[new Date() < GOAT_START ? "before" : "live"][ELEMENT[moon % 4]];
-    var out = [["Tap " + name.toUpperCase(), name + " Moon, " + cap(week.dates.split("·")[0].trim()) + ". Watch where the Moon travels in your chart this week."]];
+    var name = SIGNS[moon], goat = goatState() ? GOAT[goatState()][ELEMENT[moon % 4]] + " " : "";
+    var out = [["Tap " + name.toUpperCase(), name + " Moon, " + cap(dates.split("·")[0].trim()) + ". Watch where the Moon travels in your chart this week."]];
     journey.forEach(function (j) {
       var h = houseOf(j.sign);
       out.push(["Slide to " + SIGNS[j.sign].toUpperCase() + " " + ORD[h].toUpperCase(),
-        cap(j.date) + ", the Moon enters " + SIGNS[j.sign] + ", your " + ORD[h] + " house of " + HOUSE_MEANING[h].replace(" + ", " and ") + ". " + HOUSE_LINE[h]]);
+        cap(j.date) + (j.here ? ", the Moon starts in " : ", the Moon enters ") + SIGNS[j.sign] + ", your " + ORD[h] + " house of " + HOUSE_MEANING[h].replace(" + ", " and ") + ". " + HOUSE_LINE[h]]);
     });
-    out.push(["Tap journal", goat + " Write it in your " + name + " journal, on Amazon, link in bio. Or " +
+    out.push(["Tap journal", goat + "Write it in your " + name + " journal, on Amazon, link in bio. Or " +
       (CFG.subscribe ? "subscribe free at mynatalnotes.com for your weekly prediction." : "read your free " + name + " Moon forecast at mynatalnotes.com.")]);
     return out;
   }
@@ -265,6 +293,28 @@
   }
   addEventListener("resize", stars);
 
-  $("goatLine").textContent = new Date() < GOAT_START ? "2027 Yin Fire Goat year · starts February 6" : "2027 · Year of the Yin Fire Goat";
-  place(-30 * moon); render(); renderScript(); stars();
+  /* ---------- which 7 days ---------- */
+  function setStart(day) {
+    if (!usable(day)) return;
+    loadWeek(day); step = -1;
+    if (day === today()) q.delete("start"); else q.set("start", day);
+    try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); } catch (e) { /* bookmark link only */ }
+    refresh();
+  }
+  function refresh() {
+    $("startDay").value = start;
+    $("todayBtn").hidden = !q.has("start");
+    $("goatLine").textContent = { before: "2027 Yin Fire Goat year · starts February 6", live: "Year of the Yin Fire Goat" }[goatState()] || "";
+    render(); renderScript();
+  }
+  $("startDay").min = SKY.from; $("startDay").max = plus(SKY.to, -6);
+  $("startDay").onchange = function () { setStart(this.value); };
+  $("todayBtn").onclick = function () { setStart(today()); };
+  if (first !== q.get("start")) q.delete("start");
+  // A page left open overnight moves on to the new day by itself.
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !q.has("start") && start !== today()) setStart(today());
+  });
+
+  place(-30 * moon); refresh(); stars();
 })();

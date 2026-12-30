@@ -8,6 +8,7 @@ Content:
   static/               style.css, finder.js, covers/<slug>.jpg
 """
 import datetime as dt
+import hashlib
 import html
 import json
 import shutil
@@ -17,6 +18,7 @@ import yaml
 
 import posts as P
 import sky as SKYCALC
+import wheel_data
 
 ROOT = Path(__file__).parent
 CONTENT, STATIC, OUT = ROOT / "content", ROOT / "static", ROOT / "docs"
@@ -648,10 +650,15 @@ def latest_for(slug):
 
 
 def build_wheel():
-    """The Weekly Moon Wheel. Weekly positions live in docs/wheel/week.js (hand-edited, kept by build())."""
+    """The Weekly Moon Wheel. The page fills in its own 7 days from docs/wheel/sky.js (wheel_data.py)."""
     conf = {"subscribe": bool(cfg.get("subscribe_action")),
             "forecast": {j["slug"]: f["path"] for j in J if (f := latest_for(j["slug"]))}}
     sub = subscribe("wheel")
+    data = wheel_data.script(TODAY)
+
+    def ver(text):  # new content gets a new address, so an iPad never mixes old and new files
+        return hashlib.sha1(text.encode()).hexdigest()[:8]
+    js_v, css_v = (ver((STATIC / f).read_text(encoding="utf-8")) for f in ("wheel.js", "wheel.css"))
     body = f"""
 <canvas id="stars" aria-hidden="true"></canvas>
 <section class="mw" aria-label="Weekly Moon Wheel">
@@ -666,6 +673,7 @@ def build_wheel():
 </section>
 <section class="mw-script" aria-labelledby="script-h">
   <div class="mw-script-head"><h2 id="script-h">NARRATION SCRIPT</h2><button type="button" id="copyBtn">Copy</button></div>
+  <div class="mw-start"><label for="startDay">7 days from</label><input type="date" id="startDay"><button type="button" id="todayBtn" hidden>Back to today</button></div>
   <div id="scriptText"></div>
 </section>
 <section class="mw-about wrap narrow">
@@ -677,14 +685,15 @@ def build_wheel():
   <noscript><p>The wheel needs JavaScript. Your <a href="/sidereal-horoscope/">monthly horoscope</a> works without it.</p></noscript>
 </section>
 <script type="application/json" id="wheel-config">{json.dumps(conf)}</script>
-<script src="/wheel/week.js"></script>
-<script src="/wheel.js"></script>"""
+<script src="/wheel/sky.js?v={ver(data)}"></script>
+<script src="/wheel.js?v={js_v}"></script>"""
     name = "Weekly Moon Wheel — Sidereal Prediction by Moon Sign"
     page("/wheel/", name,
          "Tap your sidereal Moon sign and follow the Moon through your houses this week. Real planetary positions, no tarot, plus the 2027 Yin Fire Goat year.",
          body, [crumb_ld([("Natal Notes", "/"), ("Weekly Moon Wheel", None)], "/wheel/")], full_title=f"{name} | Natalnotes",
-         head='<link rel="stylesheet" href="/wheel.css">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
+         head=f'<link rel="stylesheet" href="/wheel.css?v={css_v}">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
               '<script>if(/[?&]film=1(&|$)/.test(location.search))document.documentElement.classList.add("film")</script>\n')
+    (OUT / "wheel" / "sky.js").write_text(data, encoding="utf-8")
     # /weekly/ forwards to /wheel/ and keeps ?sign= and ?film=
     (OUT / "weekly").mkdir()
     (OUT / "weekly" / "index.html").write_text(
@@ -740,7 +749,6 @@ def build():
                 errs.append(f"{p['file']}: Amazon link isn't one of the journal affiliate links: {u}")
     if errs:
         raise SystemExit("Post check failed:\n  " + "\n  ".join(errs))
-    week = (OUT / "wheel" / "week.js").read_text(encoding="utf-8")  # hand-edited weekly data: keep it across rebuilds
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -749,7 +757,6 @@ def build():
         build_sign(j)
     build_sidereal()
     build_wheel()
-    (OUT / "wheel" / "week.js").write_text(week, encoding="utf-8")
     build_posts()
     page("/404.html", "Page not found", "This page does not exist.",
          '<div class="wrap narrow side-head"><h1>Lost in space</h1><p>That page doesn\'t exist. <a href="/#journals">See all twelve journals</a>.</p></div>')
