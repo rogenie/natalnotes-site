@@ -16,6 +16,16 @@ Static site for mynatalnotes.com, served by GitHub Pages from `docs/` on `main`.
 - Nothing is updated by hand. The page shows the 7 days from today (US Eastern) by itself; `?start=2027-01-07` or the
   date box above the script shows any other 7 days, for filming ahead.
 - Positions: `wheel_data.py` computes them from `sky.py` on every build into `docs/wheel/sky.js`, through the end of the year after next.
+- Predictions in the script are written fresh for every Moon stop: `content/wheel/<date the Moon enters>.yml`, one line per
+  Moon sign (all 12). To write more:
+  1. `python3 wheel_data.py 2027-01-07 28` prints the facts for each stop of the next 28 days and marks the ones that need lines.
+  2. Write only from those facts: which planets sit with the Moon, which aspect it, the sign's ruler, New or Full Moon, and the
+     house for each sign. Planets only, never tarot. Never a planet, house or event the brief doesn't list.
+  3. One or two spoken sentences, 15-30 words, for a voice-over: the planet reason, then one concrete thing to do. Brand voice,
+     no doom, no promises, no dashes or quote marks. Don't repeat the house number or date (the script says them just before),
+     and don't refer to a time inside the stop, because a week can begin partway through it. No line may repeat an earlier file.
+  4. Run the command again: every stop must say `written` with no WARNING, then `python3 build.py`.
+  A missing or failing file never breaks the site: that stop falls back to the fixed house line in `wheel.js`.
 - While `subscribe_action` in `site.yml` is blank, the wheel offers the free forecast where the subscribe line goes. It switches by itself.
 
 ## Brand

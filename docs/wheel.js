@@ -8,6 +8,7 @@
   var HOUSE_MEANING = ["self + body", "money + voice", "effort + messages", "home + family", "creativity + romance",
     "work + health", "partners", "shared money + depth", "luck + learning", "career", "gains + friends", "rest + endings"];
   var ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"];
+  // Backup lines: used only for a stop that has no fresh predictions in content/wheel/ yet.
   var HOUSE_LINE = [
     "Focus on yourself first: body, energy, how you show up.",
     "Get clear on money in, money out, and what you say yes to.",
@@ -67,7 +68,7 @@
     dates = dayLabel(day) + " – " + dayLabel(end) + " · SIDEREAL";
     journey = stops.map(function (m) {
       var here = m[0] < day, notes = m[2].filter(function (n) { return n[0] >= day; }).map(function (n) { return n[1]; });
-      return { sign: m[1], date: dayLabel(here ? day : m[0]), here: here,
+      return { sign: m[1], fresh: (SKY.lines || {})[m[0]], date: dayLabel(here ? day : m[0]), here: here,
         note: notes.join(" · ") || (here ? "Moon starts the week here" : "Moon enters " + SIGNS[m[1]]) };
     });
     planets = SKY.planets.map(function (p) {
@@ -208,7 +209,7 @@
     journey.forEach(function (j) {
       var h = houseOf(j.sign);
       out.push(["Slide to " + SIGNS[j.sign].toUpperCase() + " " + ORD[h].toUpperCase(),
-        cap(j.date) + (j.here ? ", the Moon starts in " : ", the Moon enters ") + SIGNS[j.sign] + ", your " + ORD[h] + " house of " + HOUSE_MEANING[h].replace(" + ", " and ") + ". " + HOUSE_LINE[h]]);
+        cap(j.date) + (j.here ? ", the Moon starts in " : ", the Moon enters ") + SIGNS[j.sign] + ", your " + ORD[h] + " house of " + HOUSE_MEANING[h].replace(" + ", " and ") + ". " + (j.fresh ? j.fresh[moon] : HOUSE_LINE[h])]);
     });
     out.push(["Tap journal", goat + "Write it in your " + name + " journal, on Amazon, link in bio. Or " +
       (CFG.subscribe ? "subscribe free at mynatalnotes.com for your weekly prediction." : "read your free " + name + " Moon forecast at mynatalnotes.com.")]);
