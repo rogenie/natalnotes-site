@@ -673,7 +673,7 @@ def build_wheel():
 </section>
 <section class="mw-script" aria-labelledby="script-h">
   <div class="mw-script-head"><h2 id="script-h">NARRATION SCRIPT</h2><button type="button" id="copyBtn">Copy</button></div>
-  <div class="mw-start"><label for="startDay">7 days from</label><input type="date" id="startDay"><button type="button" id="todayBtn" hidden>Back to today</button></div>
+  <div class="mw-start"><label for="startDay">7 days from</label><input type="date" id="startDay"><button type="button" id="todayBtn" hidden>Back to today</button><span id="readTime"></span></div>
   <div id="scriptText"></div>
 </section>
 <section class="mw-about wrap narrow">

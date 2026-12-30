@@ -21,10 +21,22 @@ Static site for mynatalnotes.com, served by GitHub Pages from `docs/` on `main`.
   1. `python3 wheel_data.py 2027-01-07 28` prints the facts for each stop of the next 28 days and marks the ones that need lines.
   2. Write only from those facts: which planets sit with the Moon, which aspect it, the sign's ruler, New or Full Moon, and the
      house for each sign. Planets only, never tarot. Never a planet, house or event the brief doesn't list.
-  3. One or two spoken sentences, 15-30 words, read aloud and shown as the caption under the wheel: the planet reason, then what it
-     means in her actual life (work, money, love, home, friends, rest) as one concrete thing to do, in words a beginner understands. Brand voice,
-     no doom, no promises, no dashes or quote marks. Don't repeat the house number or date (the script says them just before),
-     and don't refer to a time inside the stop, because a week can begin partway through it. No line may repeat an earlier file.
+  3. Write in Rogenie's own voice. This is her sample (Virgo Moon, December 30, 2026), and every line is modelled on it:
+     "Hey Moon sign Virgo, on December 30 your Moon is in Virgo, your first house, so **you might be a little self critical.
+     Before you go get plastic surgery, try everything you can first. Medical grade skin care is good. Your Moon is in your own
+     sign with Saturn looking right at it. Be gentle with yourself.**" The page adds everything before the bold part.
+     Shape: how she might feel (first sentence, up to 12 words, starting in lower case); one specific, slightly funny real-life
+     moment with practical advice; the planet reason in plain words; a short kind last line (up to 11 words). 30-45 words in all.
+     The caption under the wheel shows the first and last sentence, so those two must make sense together.
+     The whole script for a sign must read aloud in under 44 seconds (her rule, about 105 words): `wheel.js` gives the first
+     stop the full reading and every later stop only its first sentence, plus its last one when there is time. So the first
+     sentence must work alone and stay short.
+     Viewers are in their 20s, 30s and 40s, any gender: mix dating, roommates and first jobs with kids, mortgages, aging parents,
+     marriage and career changes. Very relatable.
+     Give each sign a different everyday example that fits its house (work, money, love, home, friends, rest), and don't reuse
+     examples or last lines from earlier files. Talk like a friend on camera: simple words, no jargon, no doom, no promises,
+     no dashes or quote marks. Don't repeat the date, sign or house number, and don't refer to a time inside the stop,
+     because a week can begin partway through it.
   4. Run the command again: every stop must say `written` with no WARNING, then `python3 build.py`.
   A missing or failing file never breaks the site: that stop falls back to the fixed house line in `wheel.js`.
 - While `subscribe_action` in `site.yml` is blank, the wheel offers the free forecast where the subscribe line goes. It switches by itself.

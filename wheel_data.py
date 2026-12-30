@@ -119,11 +119,18 @@ def check_lines(stay, lines):
         return ["needs exactly one line for each of the 12 Moon signs"]
     if len(set(lines.values())) < 12:
         errs.append("two signs share the same line")
+    if len({re.split(r"(?<=[.!?]) ", str(x))[-1] for x in lines.values()}) < 12:
+        errs.append("two signs share the same last sentence")
     for name, line in lines.items():
         house = HOUSES[(s - S.SIGNS.index(name)) % 12]
         words = len(str(line).split())
-        if not 10 <= words <= 38:
-            errs.append(f"{name}: {words} words, wants 10 to 38")
+        if not 24 <= words <= 50:  # the full reading has to fit in a 44 second script
+            errs.append(f"{name}: {words} words, wants 24 to 50")
+        parts = re.split(r"(?<=[.!?]) ", str(line))  # the wheel shows the first and last sentence
+        if not str(line)[:1].islower() or len(parts) < 3:
+            errs.append(f"{name}: starts in lower case (it follows 'your first house, so') and has 3 or more sentences")
+        if len(parts[0].split()) > 12 or len(parts[-1].split()) > 11:
+            errs.append(f"{name}: first sentence up to 12 words, last up to 11, so the caption stays short")
         for p in S.GRAHAS + ["Uranus", "Neptune", "Pluto"]:
             if re.search(rf"\b{p}\b", line) and p not in known:
                 errs.append(f"{name}: {p} has no part in this stay")
@@ -140,7 +147,7 @@ def check_lines(stay, lines):
             days_ = {f"{x:%b} {x.day}" for x in (dt.date.fromisoformat(stay["date"]) + dt.timedelta(i) for i in range(4)) if str(x) <= stay["leaves"]}
             if f"{m} {d}" not in days_:
                 errs.append(f"{name}: {m} {d} is outside this stay")
-        if re.search(r"tarot|card|death|die\b|illness|disease|pregnan|accident|guarantee|soulmate|will meet|[\"“”—<>]", line, re.I):
+        if re.search(r"tarot|death|die\b|illness|disease|pregnan|accident|guarantee|soulmate|will meet|[\"“”—<>]", line, re.I):
             errs.append(f"{name}: a word or mark the wheel doesn't use")
     return errs
 

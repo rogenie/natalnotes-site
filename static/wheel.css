@@ -30,7 +30,7 @@ body { --bg: #090a1c; --cream: #f7f0dd; --gold: #c9a227; --muted: #bdb9d3; --pan
 #wheel .hub-name { font-size: 18px; font-weight: 600; fill: var(--cream); letter-spacing: .08em; }
 .mw-cap { text-align: center; max-width: 800px; min-height: 186px; padding: 8px 6px 0; }
 .mw-big { margin: 0; font: 400 clamp(25px, 4.6vw, 42px)/1.16 var(--serif); text-wrap: balance; }
-.mw-small { margin: 4px 0 0; color: var(--cream); font-size: clamp(18px, 3.1vw, 26px); line-height: 1.32; text-wrap: balance; }
+.mw-small { margin: 4px 0 0; color: var(--cream); font-size: clamp(19px, 3.6vw, 30px); line-height: 1.32; text-wrap: balance; }
 .mw-area { margin: 6px 0 0; color: #e6bd3a; font-weight: 600; font-size: clamp(16px, 2.4vw, 21px); line-height: 1.3; }
 .mw-area:empty { display: none; }
 .mw-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
