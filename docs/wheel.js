@@ -27,14 +27,16 @@
   // Year of the Yin Fire Goat: "before" until Feb 5, 2027, "live" from Feb 6, and no line once the next lunar year starts.
   var GOAT_START = "2027-02-06", GOAT_END = "2028-01-26";
   function goatState() { return start < GOAT_START ? "before" : start < GOAT_END ? "live" : ""; }
-  var GOAT = { // short on purpose: the whole script has to stay under 44 seconds
+  var GOAT = { // one short line; the readings are the main thing
     before: { Fire: "The Fire Goat year starts February 6. Rest your flame.", Earth: "The Fire Goat year starts February 6. Start building.",
       Air: "The Fire Goat year starts February 6. Share your ideas.", Water: "The Fire Goat year starts February 6. Protect your calm." },
     live: { Fire: "It's Fire Goat year. Tend your flame.", Earth: "It's Fire Goat year. Build slowly.",
       Air: "It's Fire Goat year. Speak up.", Water: "It's Fire Goat year. Stay calm." }
   };
-  // Read aloud at about 2.5 words a second, so 105 words is about 42 seconds.
-  var MAX_WORDS = 105, WORDS_A_SECOND = 2.5;
+  var WORDS_A_SECOND = 2.5; // a normal talking pace, for the reading time above the script
+  // How a house is said out loud: "your third house. That's your messages."
+  var HOUSE_SAID = ["That's you, your body, your whole mood", "That's your money", "That's your messages", "That's home and family", "That's love, fun and making things",
+    "That's your work and your routine", "That's your relationships", "That's trust and shared money", "That's learning, travel and luck", "That's your career", "That's your friends", "That's rest and letting go"];
 
   function $(id) { return document.getElementById(id); }
   var root = document.documentElement;
@@ -181,7 +183,7 @@
     if (choosing) {
       big = "Tap your Moon sign"; small = "Watch where the Moon travels in your chart this week";
     } else if (step < 0) {
-      big = name + " Moon, this week"; small = "Watch where the Moon travels in your chart";
+      big = hook(); small = "";
     } else if (j) {
       var h = houseOf(j.sign);
       big = j.date + " · Moon in " + SIGNS[j.sign] + ", your " + ORD[h] + " house";
@@ -193,6 +195,7 @@
         : "185 lined pages, an affirmation on every one. Sold on Amazon.";
     }
     $("capBig").textContent = big;
+    $("capBig").classList.toggle("hook", step < 0 && !choosing);
     $("capArea").textContent = area;
     $("capSmall").textContent = small;
     var slug = name.toLowerCase();
@@ -208,28 +211,22 @@
 
   /* ---------- narration script ---------- */
   function count(t) { return t.split(/\s+/).length; }
+  // The opening line. Twelve signs get twelve different hooks in any week, and a sign waits 36 weeks to hear one again.
+  function hook() {
+    var list = SKY.hooks || [], weekNo = Math.floor(Date.parse(start + "T12:00:00Z") / 6048e5);
+    return list.length ? list[(weekNo * 13 + moon) % list.length].replace(/\{sign\}/g, SIGNS[moon]) : "Hey Moon sign " + SIGNS[moon] + ".";
+  }
   function buildScript() {
-    var name = SIGNS[moon], goat = goatState() ? GOAT[goatState()][ELEMENT[moon % 4]] : "";
-    var close = "Write it in your " + name + " journal, link in bio.", ends = [];
-    // The first stop, the one the viewer is living today, gets the full reading. The rest get one quick line each.
-    var out = journey.map(function (j, n) {
-      var h = houseOf(j.sign), cue = "Slide to " + SIGNS[j.sign].toUpperCase() + " " + ORD[h].toUpperCase();
-      if (n) {
-        if (!j.fresh) return [cue, j.spoken + ", " + HOUSE_MEANING[h].replace(" + ", " and ") + ". " + HOUSE_LINE[h]];
-        var p = sentences(j);
-        ends[n] = " " + p[p.length - 1];
-        return [cue, j.spoken + ", " + p[0]];
-      }
-      return ["Tap " + name.toUpperCase() + "] [" + cue, "Hey Moon sign " + name + ", on " + j.spoken + " your Moon is in " + SIGNS[j.sign] + ", your " +
-        ORD_WORD[h] + " house" + (j.fresh ? ", so " + j.fresh[moon] : " of " + HOUSE_MEANING[h].replace(" + ", " and ") + ". " + HOUSE_LINE[h])];
+    var name = SIGNS[moon], goat = goatState() ? GOAT[goatState()][ELEMENT[moon % 4]] + " " : "";
+    var out = [["Hook, tap " + name.toUpperCase(), hook()]];
+    journey.forEach(function (j, n) {
+      var h = houseOf(j.sign), said = j.fresh ? j.fresh[moon] : HOUSE_LINE[h];
+      var where = (n ? j.spoken + ", the Moon moves into " : "Hey Moon sign " + name + ", on " + j.spoken + " your Moon is in ") + SIGNS[j.sign] + ", your " + ORD_WORD[h] + " house";
+      out.push(["Slide to " + SIGNS[j.sign].toUpperCase() + " " + ORD[h].toUpperCase(),
+        where + (/^[a-z]/.test(said) ? ", so " : ". " + HOUSE_SAID[h] + ". ") + said]);
     });
-    var words = out.reduce(function (t, l) { return t + count(l[1]); }, count(close));
-    if (goat && words + count(goat) <= MAX_WORDS) { words += count(goat); close = goat + " " + close; }
-    ends.forEach(function (e, n) { // add each kind ending back while there is still time to say it
-      if (words + count(e.trim()) <= MAX_WORDS) { out[n][1] += e; words += count(e.trim()); }
-    });
-    out.push(["Tap journal", close]);
-    out.seconds = Math.round(words / WORDS_A_SECOND);
+    out.push(["Tap journal", goat + "Write it in your " + name + " journal, link in bio."]);
+    out.seconds = Math.round(out.reduce(function (t, l) { return t + count(l[1]); }, 0) / WORDS_A_SECOND);
     return out;
   }
   function renderScript() {

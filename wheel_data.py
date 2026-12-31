@@ -73,6 +73,7 @@ def script(today):
     first = (today.replace(day=1) - dt.timedelta(days=1)).replace(day=1)
     sky_ = build(first, dt.date(today.year + 2, 12, 31))
     sky_["lines"] = fresh(today)
+    sky_["hooks"] = yaml.safe_load((LINES / "hooks.yml").read_text(encoding="utf-8"))
     return "window.MOON_SKY = " + json.dumps(sky_, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
 
@@ -124,13 +125,13 @@ def check_lines(stay, lines):
     for name, line in lines.items():
         house = HOUSES[(s - S.SIGNS.index(name)) % 12]
         words = len(str(line).split())
-        if not 24 <= words <= 50:  # the full reading has to fit in a 44 second script
-            errs.append(f"{name}: {words} words, wants 24 to 50")
+        if not 24 <= words <= 62:
+            errs.append(f"{name}: {words} words, wants 24 to 62")
         parts = re.split(r"(?<=[.!?]) ", str(line))  # the wheel shows the first and last sentence
-        if not str(line)[:1].islower() or len(parts) < 3:
-            errs.append(f"{name}: starts in lower case (it follows 'your first house, so') and has 3 or more sentences")
-        if len(parts[0].split()) > 12 or len(parts[-1].split()) > 11:
-            errs.append(f"{name}: first sentence up to 12 words, last up to 11, so the caption stays short")
+        if len(parts) < 3:
+            errs.append(f"{name}: wants 3 or more sentences")
+        if len(parts[0].split()) > 16 or len(parts[-1].split()) > 12:
+            errs.append(f"{name}: first sentence up to 16 words, last up to 12, so the caption stays short")
         for p in S.GRAHAS + ["Uranus", "Neptune", "Pluto"]:
             if re.search(rf"\b{p}\b", line) and p not in known:
                 errs.append(f"{name}: {p} has no part in this stay")
@@ -154,7 +155,7 @@ def check_lines(stay, lines):
 
 def fresh(today):
     """{entry date: 12 lines, Aries first} for every file that passes. A file that fails is skipped, so the fixed lines show."""
-    files = {f.stem: f for f in sorted(LINES.glob("*.yml"))}
+    files = {f.stem: f for f in sorted(LINES.glob("20*.yml"))}
     out = {}
     if files:
         first = max(dt.date.fromisoformat(min(files)), today - dt.timedelta(days=10))
