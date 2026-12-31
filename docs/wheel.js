@@ -33,10 +33,13 @@
   var HOUSE_THIS = ["This is you, your body and your mood.", "This is your money.", "This is your effort and your messages.", "This is your home and your family.",
     "This is your love life, your fun and your creativity.", "This is your work and your daily routine.", "This is your relationships.", "This is trust and shared money.",
     "This is learning and travel.", "This is your career.", "This is your friends and your big wishes.", "This is your rest, and what you are ready to let go of."];
-  // Rogenie's own closing (December 31, 2026), the same for every sign.
-  var CLOSING = "They say billionaires tend to follow planetary alignments. This is why I created this website for you, so you can come here anytime to generate your own predictions. " +
-    "Everyone has intuition, and you know yourself better than anyone else on this planet. Your success depends primarily on how you feel, your Moon, your ascendant. " +
-    "Writing it down calms your nervous system, and you can do greater things. Love and peace.";
+  // Rogenie's own hook and closing (December 31, 2026). Her hook opens every script that starts before HOOK_UNTIL; after that hooks.yml rotates.
+  var HER_HOOK = "They say billionaires use planetary positions to get ahead. You can too.", HOOK_UNTIL = "2027-01-07";
+  function closing(name) {
+    return "I created this website for you, so you can come here anytime to generate your own predictions. " +
+      "Everyone has intuition, and you know yourself better than anyone else on this planet. Your success depends primarily on how you feel, your Moon, your ascendant. " +
+      "Writing it down calms your nervous system, and you can do greater things. Your " + name + " journal is on Amazon, link in bio. Love and peace.";
+  }
 
   function $(id) { return document.getElementById(id); }
   var root = document.documentElement;
@@ -198,6 +201,7 @@
     $("capBig").classList.toggle("hook", step < 0 && !choosing);
     $("capArea").textContent = area;
     $("capSmall").textContent = small;
+    $("capSmall").classList.toggle("long", small.length > 130);
     var slug = name.toLowerCase();
     $("cta").hidden = !last;
     $("journalLink").href = "/journals/" + slug + "/";
@@ -213,15 +217,16 @@
   function count(t) { return t.split(/\s+/).length; }
   // The opening line, shown big on the wheel. Twelve signs get twelve different hooks in any week, and a sign waits 36 weeks to hear one again.
   function hook() {
+    if (start < HOOK_UNTIL) return HER_HOOK;
     var list = SKY.hooks || [], weekNo = Math.floor(Date.parse(start + "T12:00:00Z") / 6048e5);
     return list.length ? list[(weekNo * 13 + moon) % list.length].replace(/\{sign\}/g, SIGNS[moon]) : "Hey Moon sign " + SIGNS[moon] + ".";
   }
   function nth(text) { // "January 3" is read as "January 3rd"
     return text.replace(/\d+$/, function (n) { return n + (n > 10 && n < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"); });
   }
-  function buildScript() { // the shape of Rogenie's sample: greeting, one part per Moon stop, closing. The hook is shown on the wheel, not read.
+  function buildScript() { // the shape of Rogenie's sample: hook, greeting, one part per Moon stop, closing.
     var name = SIGNS[moon];
-    var out = [["Tap " + name.toUpperCase() + ", hook on screen",
+    var out = [["Hook, tap " + name.toUpperCase(), hook()], ["Hold on " + name.toUpperCase() + " 1ST",
       "Hey " + name + " Moon, " + name + " rising, here is your next 7 days reading, strictly based on your planetary positions."]];
     journey.forEach(function (j, n) {
       var h = houseOf(j.sign), said = j.fresh ? j.fresh[moon] : HOUSE_LINE[h], sign = SIGNS[j.sign], house = "your " + ORD_WORD[h] + " house";
@@ -229,7 +234,7 @@
         : (start === today() ? "Today, " : "On ") + nth(j.spoken) + ", your Moon is in " + sign + ", " + house + ". " + HOUSE_THIS[h];
       out.push(["Slide to " + sign.toUpperCase() + " " + ORD[h].toUpperCase(), where + " " + said[0].toUpperCase() + said.slice(1)]);
     });
-    out.push(["Tap Next", CLOSING]);
+    out.push(["Tap Next, journal on screen", closing(name)]);
     out.seconds = Math.round(out.reduce(function (t, l) { return t + count(l[1]); }, 0) / WORDS_A_SECOND);
     return out;
   }
