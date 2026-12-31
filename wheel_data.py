@@ -125,13 +125,13 @@ def check_lines(stay, lines):
     for name, line in lines.items():
         house = HOUSES[(s - S.SIGNS.index(name)) % 12]
         words = len(str(line).split())
-        if not 24 <= words <= 62:
-            errs.append(f"{name}: {words} words, wants 24 to 62")
+        if not 16 <= words <= 62:
+            errs.append(f"{name}: {words} words, wants 16 to 62")
         parts = re.split(r"(?<=[.!?]) ", str(line))  # the wheel shows the first and last sentence
-        if len(parts) < 3:
-            errs.append(f"{name}: wants 3 or more sentences")
-        if len(parts[0].split()) > 16 or len(parts[-1].split()) > 12:
-            errs.append(f"{name}: first sentence up to 16 words, last up to 12, so the caption stays short")
+        if len(parts) < 2:
+            errs.append(f"{name}: wants 2 or more sentences")
+        if len(parts[0].split()) > 16 or len(parts[-1].split()) > 20:
+            errs.append(f"{name}: first sentence up to 16 words, last up to 20, so the caption stays short")
         for p in S.GRAHAS + ["Uranus", "Neptune", "Pluto"]:
             if re.search(rf"\b{p}\b", line) and p not in known:
                 errs.append(f"{name}: {p} has no part in this stay")

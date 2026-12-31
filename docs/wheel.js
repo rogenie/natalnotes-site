@@ -23,20 +23,20 @@
     "Career move: be seen for the work, not just the effort.",
     "Your circle is the opportunity. Ask, connect, collect.",
     "Rest more, spend less, don't force an answer."];
-  var ELEMENT = ["Fire", "Earth", "Air", "Water"]; // sign index % 4
   // Year of the Yin Fire Goat: "before" until Feb 5, 2027, "live" from Feb 6, and no line once the next lunar year starts.
   var GOAT_START = "2027-02-06", GOAT_END = "2028-01-26";
   function goatState() { return start < GOAT_START ? "before" : start < GOAT_END ? "live" : ""; }
-  var GOAT = { // one short line; the readings are the main thing
-    before: { Fire: "The Fire Goat year starts February 6. Rest your flame.", Earth: "The Fire Goat year starts February 6. Start building.",
-      Air: "The Fire Goat year starts February 6. Share your ideas.", Water: "The Fire Goat year starts February 6. Protect your calm." },
-    live: { Fire: "It's Fire Goat year. Tend your flame.", Earth: "It's Fire Goat year. Build slowly.",
-      Air: "It's Fire Goat year. Speak up.", Water: "It's Fire Goat year. Stay calm." }
-  };
   var WORDS_A_SECOND = 2.5; // a normal talking pace, for the reading time above the script
-  // How a house is said out loud: "your third house. That's your messages."
-  var HOUSE_SAID = ["That's you, your body, your whole mood", "That's your money", "That's your messages", "That's home and family", "That's love, fun and making things",
-    "That's your work and your routine", "That's your relationships", "That's trust and shared money", "That's learning, travel and luck", "That's your career", "That's your friends", "That's rest and letting go"];
+  // How a house is said out loud: "your third house of effort and messages", or at the first stop "This is your money."
+  var HOUSE_OF = ["your body and your mood", "money", "effort and messages", "home and family", "love, fun and creativity", "work and daily routine",
+    "relationships", "trust and shared money", "learning and travel", "career", "friends and big wishes", "rest and letting go"];
+  var HOUSE_THIS = ["This is you, your body and your mood.", "This is your money.", "This is your effort and your messages.", "This is your home and your family.",
+    "This is your love life, your fun and your creativity.", "This is your work and your daily routine.", "This is your relationships.", "This is trust and shared money.",
+    "This is learning and travel.", "This is your career.", "This is your friends and your big wishes.", "This is your rest, and what you are ready to let go of."];
+  // Rogenie's own closing (December 31, 2026), the same for every sign.
+  var CLOSING = "They say billionaires tend to follow planetary alignments. This is why I created this website for you, so you can come here anytime to generate your own predictions. " +
+    "Everyone has intuition, and you know yourself better than anyone else on this planet. Your success depends primarily on how you feel, your Moon, your ascendant. " +
+    "Writing it down calms your nervous system, and you can do greater things. Love and peace.";
 
   function $(id) { return document.getElementById(id); }
   var root = document.documentElement;
@@ -211,21 +211,25 @@
 
   /* ---------- narration script ---------- */
   function count(t) { return t.split(/\s+/).length; }
-  // The opening line. Twelve signs get twelve different hooks in any week, and a sign waits 36 weeks to hear one again.
+  // The opening line, shown big on the wheel. Twelve signs get twelve different hooks in any week, and a sign waits 36 weeks to hear one again.
   function hook() {
     var list = SKY.hooks || [], weekNo = Math.floor(Date.parse(start + "T12:00:00Z") / 6048e5);
     return list.length ? list[(weekNo * 13 + moon) % list.length].replace(/\{sign\}/g, SIGNS[moon]) : "Hey Moon sign " + SIGNS[moon] + ".";
   }
-  function buildScript() {
-    var name = SIGNS[moon], goat = goatState() ? GOAT[goatState()][ELEMENT[moon % 4]] + " " : "";
-    var out = [["Hook, tap " + name.toUpperCase(), hook()]];
+  function nth(text) { // "January 3" is read as "January 3rd"
+    return text.replace(/\d+$/, function (n) { return n + (n > 10 && n < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"); });
+  }
+  function buildScript() { // the shape of Rogenie's sample: greeting, one part per Moon stop, closing. The hook is shown on the wheel, not read.
+    var name = SIGNS[moon];
+    var out = [["Tap " + name.toUpperCase() + ", hook on screen",
+      "Hey " + name + " Moon, " + name + " rising, here is your next 7 days reading, strictly based on your planetary positions."]];
     journey.forEach(function (j, n) {
-      var h = houseOf(j.sign), said = j.fresh ? j.fresh[moon] : HOUSE_LINE[h];
-      var where = (n ? j.spoken + ", the Moon moves into " : "Hey Moon sign " + name + ", on " + j.spoken + " your Moon is in ") + SIGNS[j.sign] + ", your " + ORD_WORD[h] + " house";
-      out.push(["Slide to " + SIGNS[j.sign].toUpperCase() + " " + ORD[h].toUpperCase(),
-        where + (/^[a-z]/.test(said) ? ", so " : ". " + HOUSE_SAID[h] + ". ") + said]);
+      var h = houseOf(j.sign), said = j.fresh ? j.fresh[moon] : HOUSE_LINE[h], sign = SIGNS[j.sign], house = "your " + ORD_WORD[h] + " house";
+      var where = n ? "On " + nth(j.spoken) + (n === 1 ? ", your Moon is in " + sign + ", ruling " : ", your Moon moves to ") + (n === 1 ? "" : sign + ", ") + house + " of " + HOUSE_OF[h] + "."
+        : (start === today() ? "Today, " : "On ") + nth(j.spoken) + ", your Moon is in " + sign + ", " + house + ". " + HOUSE_THIS[h];
+      out.push(["Slide to " + sign.toUpperCase() + " " + ORD[h].toUpperCase(), where + " " + said[0].toUpperCase() + said.slice(1)]);
     });
-    out.push(["Tap journal", goat + "Write it in your " + name + " journal, link in bio."]);
+    out.push(["Tap Next", CLOSING]);
     out.seconds = Math.round(out.reduce(function (t, l) { return t + count(l[1]); }, 0) / WORDS_A_SECOND);
     return out;
   }
