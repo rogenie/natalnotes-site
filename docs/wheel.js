@@ -227,7 +227,7 @@
   function buildScript() { // the shape of Rogenie's sample: hook, greeting, one part per Moon stop, closing.
     var name = SIGNS[moon];
     var out = [["Hook, tap " + name.toUpperCase(), hook()], ["Hold on " + name.toUpperCase() + " 1ST",
-      "Hey " + name + " Moon, " + name + " rising, here is your next 7 days reading, strictly based on your planetary positions."]];
+      "Hey " + name + " Moon or " + name + " rising, here is your next 7 days reading, strictly based on your planetary positions."]];
     journey.forEach(function (j, n) {
       var h = houseOf(j.sign), said = j.fresh ? j.fresh[moon] : HOUSE_LINE[h], sign = SIGNS[j.sign], house = "your " + ORD_WORD[h] + " house";
       var where = n ? "On " + nth(j.spoken) + (n === 1 ? ", your Moon is in " + sign + ", ruling " : ", your Moon moves to ") + (n === 1 ? "" : sign + ", ") + house + " of " + HOUSE_OF[h] + "."

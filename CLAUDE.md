@@ -21,8 +21,9 @@ Static site for mynatalnotes.com, served by GitHub Pages from `docs/` on `main`.
   1. `python3 wheel_data.py 2027-01-07 28` prints the facts for each stop of the next 28 days and marks the ones that need lines.
   2. Write only from those facts: which planets sit with the Moon, which aspect it, the sign's ruler, New or Full Moon, and the
      house for each sign. Planets only, never tarot. Never a planet, house or event the brief doesn't list.
-  3. Follow Rogenie's own sample script (December 31, 2026). It replaced the joking version from earlier that day:
-     "Hey Virgo Moon, Virgo rising, here is your next 7 days reading, strictly based on your planetary positions. Today, December
+  3. Follow Rogenie's own sample script (December 31, 2026). It replaced the joking version from earlier that day
+     (greeting reworded from "Virgo Moon, Virgo rising" to "or" with her yes, so nobody thinks they need both):
+     "Hey Virgo Moon or Virgo rising, here is your next 7 days reading, strictly based on your planetary positions. Today, December
      31st, your Moon is in Libra, your second house. This is your money. I am feeling like you've been wanting something for such
      a long time. Now would be a good time to buy it. It will bring good energy. On January 3rd, your Moon is in Scorpio, ruling
      your third house of effort and messages. Clear up those drafts if the message is meant to make peace with the other person.
