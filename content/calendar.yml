@@ -31,7 +31,7 @@
 - {date: 2026-12-24, kind: forecast, month: 2027-01, sign: gemini, status: published, note: "published 2026-12-26"}
 - {date: 2026-12-26, kind: forecast, month: 2027-01, sign: taurus, status: published, note: "published 2026-12-28"}
 - {date: 2026-12-28, kind: forecast, month: 2027-01, sign: aquarius, status: published, note: "published 2026-12-30"}
-- {date: 2026-12-30, kind: guide, slug: mars-retrograde-2027-sidereal, status: planned, keyword: "mars retrograde 2027 vedic / sidereal leo"}
+- {date: 2026-12-30, kind: guide, slug: mars-retrograde-2027-sidereal, status: published, keyword: "mars retrograde 2027 vedic / sidereal leo", note: "published 2027-01-01"}
 - {date: 2027-01-01, kind: guide, slug: eclipses-2027-vedic-astrology, status: planned, keyword: "eclipse 2027 vedic astrology"}
 - {date: 2027-01-03, kind: overview, month: 2027-02, status: planned, keyword: "vedic astrology february 2027"}
 - {date: 2027-01-05, kind: forecast, month: 2027-02, sign: leo, status: planned}
